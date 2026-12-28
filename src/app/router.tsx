@@ -10,6 +10,7 @@ import { AboutPage } from '../features/about/AboutPage'
 import { NotFoundPage } from '../features/notfound/NotFoundPage'
 import { useSessionStore } from '../store/session'
 import { useProgressStore } from '../store/progress'
+import { DevGallery } from '../features/practice/DevGallery'
 
 function AppLayout() {
   return (
@@ -55,6 +56,9 @@ export function createAppRouter() {
         { path: '/result', element: <ResultGuard /> },
         { path: '/progress', element: <ProgressPage /> },
         { path: '/about', element: <AboutPage /> },
+        ...(import.meta.env.DEV
+          ? [{ path: '/dev/gallery', element: <DevGallery /> }]
+          : []),
         { path: '*', element: <NotFoundPage /> },
       ],
     },
