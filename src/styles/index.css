@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-andika: 'Andika', sans-serif;
+  --tap: 56px;
+  --color-subject-computers: var(--color-sky-500);
+  --color-subject-english-lit: var(--color-amber-500);
+  --color-subject-social-studies: var(--color-emerald-500);
+  --color-feedback-correct: var(--color-green-600);
+  --color-feedback-try: var(--color-amber-500);
+  --color-feedback-selected: var(--color-indigo-600);
+}
+
+:root {
+  font-family: 'Andika', sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.safe-area-padded {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}

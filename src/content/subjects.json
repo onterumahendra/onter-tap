@@ -1,0 +1,20 @@
+[
+  {
+    "id": "computers",
+    "title": "Computers",
+    "emoji": "💻",
+    "order": 1
+  },
+  {
+    "id": "english-lit",
+    "title": "English Literature",
+    "emoji": "📖",
+    "order": 2
+  },
+  {
+    "id": "social-studies",
+    "title": "Social Studies",
+    "emoji": "🌍",
+    "order": 3
+  }
+]

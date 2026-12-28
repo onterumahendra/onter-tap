@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "computers/data-and-storage",
+  "subject": "computers",
+  "title": "Data and Storage",
+  "emoji": "💾",
+  "order": 1,
+  "status": "draft",
+  "source": "Inspired by Bishop's Class 1 Computers Practice Worksheet 19, 02.12.2026",
+  "reviewNote": "Rename the title to the textbook lesson name if different.",
+  "flashcards": [
+    {
+      "id": "card-data",
+      "front": "*data*",
+      "back": "facts, numbers and letters",
+      "image": "💻"
+    },
+    {
+      "id": "card-memory",
+      "front": "*memory*",
+      "back": "where a computer keeps data"
+    },
+    {
+      "id": "card-pen-drive",
+      "front": "*pen drive*",
+      "back": "small storage we can carry"
+    },
+    {
+      "id": "card-save",
+      "front": "*save*",
+      "back": "keep our work to use later"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c-fg-data",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Facts, numbers and letters we give a computer are ___.",
+      "options": [
+        "data",
+        "memory",
+        "pen drive"
+      ],
+      "answer": "data",
+      "concepts": [
+        "data"
+      ]
+    },
+    {
+      "id": "c-fg-memory",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "A computer keeps our data safe in its ___.",
+      "options": [
+        "memory",
+        "data",
+        "fast"
+      ],
+      "answer": "memory",
+      "concepts": [
+        "memory"
+      ]
+    },
+    {
+      "id": "c-fg-pen-drive",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "A ___ stores data and fits in a pocket.",
+      "options": [
+        "pen drive",
+        "memory",
+        "data"
+      ],
+      "answer": "pen drive",
+      "concepts": [
+        "pen-drive"
+      ]
+    },
+    {
+      "id": "c-fg-fast",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "A computer works very ___ and never gets tired.",
+      "options": [
+        "fast",
+        "data",
+        "memory"
+      ],
+      "answer": "fast",
+      "concepts": [
+        "fast"
+      ]
+    },
+    {
+      "id": "c-tf-store",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A computer can store things for a long time.",
+      "answer": true
+    },
+    {
+      "id": "c-tf-instructions",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A computer works without any instructions from us.",
+      "answer": false,
+      "explain": "A computer needs our instructions."
+    },
+    {
+      "id": "c-tf-save",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "We should save our work to use it later.",
+      "answer": true,
+      "concepts": [
+        "save"
+      ]
+    },
+    {
+      "id": "c-tf-switch-off",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Unsaved work is lost when we switch off.",
+      "answer": true,
+      "concepts": [
+        "save"
+      ]
+    },
+    {
+      "id": "c-tf-tired",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A computer gets tired very quickly.",
+      "answer": false,
+      "explain": "A computer never gets tired.",
+      "concepts": [
+        "fast"
+      ]
+    },
+    {
+      "id": "c-tf-pen-drive",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A pen drive is easy to carry.",
+      "answer": true,
+      "concepts": [
+        "pen-drive"
+      ]
+    },
+    {
+      "id": "c-mcq-data",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "What do we call facts and numbers?",
+      "options": [
+        "data",
+        "memory",
+        "pen drive"
+      ],
+      "answer": "data",
+      "concepts": [
+        "data"
+      ]
+    },
+    {
+      "id": "c-mcq-memory",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Where does a computer store data?",
+      "options": [
+        "memory",
+        "mouse",
+        "speaker"
+      ],
+      "answer": "memory",
+      "concepts": [
+        "memory"
+      ]
+    },
+    {
+      "id": "c-mcq-save",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "What should we do before switching off?",
+      "options": [
+        "save our work",
+        "shut our eyes",
+        "draw a picture"
+      ],
+      "answer": "save our work",
+      "concepts": [
+        "save"
+      ]
+    },
+    {
+      "id": "c-mcq-carry",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Which one can we carry easily?",
+      "options": [
+        "pen drive",
+        "computer",
+        "cupboard"
+      ],
+      "answer": "pen drive",
+      "concepts": [
+        "pen-drive"
+      ]
+    },
+    {
+      "id": "c-pp-computer",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Pick the computer.",
+      "options": [
+        {
+          "label": "computer",
+          "image": "💻"
+        },
+        {
+          "label": "television",
+          "image": "📺"
+        },
+        {
+          "label": "radio",
+          "image": "📻"
+        }
+      ],
+      "answer": "computer"
+    },
+    {
+      "id": "c-sort-habits",
+      "type": "sortBaskets",
+      "category": "goodOrBad",
+      "prompt": "Good habit or bad habit?",
+      "baskets": [
+        {
+          "id": "good",
+          "label": "Good",
+          "emoji": "😊"
+        },
+        {
+          "id": "bad",
+          "label": "Bad",
+          "emoji": "😟"
+        }
+      ],
+      "items": [
+        {
+          "text": "Saving our work",
+          "basket": "good"
+        },
+        {
+          "text": "Switching off without saving",
+          "basket": "bad"
+        },
+        {
+          "text": "Eating near the computer",
+          "basket": "bad"
+        },
+        {
+          "text": "Washing hands before use",
+          "basket": "good"
+        },
+        {
+          "text": "Sitting up straight",
+          "basket": "good"
+        },
+        {
+          "text": "Banging the keyboard",
+          "basket": "bad"
+        }
+      ],
+      "reviewNote": "General computer-lab habits, not on the worksheet. Keep or remove."
+    }
+  ]
+}

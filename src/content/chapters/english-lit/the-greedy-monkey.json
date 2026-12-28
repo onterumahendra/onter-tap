@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "id": "english-lit/the-greedy-monkey",
+  "subject": "english-lit",
+  "title": "The Greedy Monkey",
+  "emoji": "🐒",
+  "order": 1,
+  "status": "draft",
+  "source": "Inspired by Bishop's Class 1 English Literature Practice Worksheet, 09.12.2026",
+  "wordBank": {
+    "opposites": [
+      {
+        "word": "happy",
+        "opposite": "sad",
+        "alsoAccept": [
+          "unhappy"
+        ]
+      },
+      {
+        "word": "wise",
+        "opposite": "foolish",
+        "alsoAccept": [
+          "silly",
+          "unwise"
+        ]
+      },
+      {
+        "word": "ripe",
+        "opposite": "unripe",
+        "alsoAccept": [
+          "raw"
+        ],
+        "reviewNote": "Check: unripe or raw, as the teacher marks it."
+      },
+      {
+        "word": "narrow",
+        "opposite": "wide",
+        "alsoAccept": [
+          "broad"
+        ]
+      },
+      {
+        "word": "big",
+        "opposite": "small",
+        "alsoAccept": [
+          "little",
+          "tiny"
+        ],
+        "reviewNote": "Extra practice, not on the worksheet."
+      },
+      {
+        "word": "full",
+        "opposite": "empty",
+        "reviewNote": "Extra practice, not on the worksheet."
+      }
+    ],
+    "meanings": [
+      {
+        "word": "naughty",
+        "meaning": "not well-behaved"
+      },
+      {
+        "word": "pluck",
+        "meaning": "to pick"
+      },
+      {
+        "word": "ripe",
+        "meaning": "ready to eat"
+      },
+      {
+        "word": "stuck",
+        "meaning": "unable to move"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "card-greedy",
+      "front": "*greedy*",
+      "back": "wants too much",
+      "image": "🐒"
+    }
+  ],
+  "questions": [
+    {
+      "id": "m-fg-greedy",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "A ___ person wants more and more.",
+      "options": [
+        "greedy",
+        "wise",
+        "kind"
+      ],
+      "answer": "greedy",
+      "concepts": [
+        "greedy"
+      ]
+    },
+    {
+      "id": "m-fg-ripe",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Mangoes are ___ when they are ready to eat.",
+      "options": [
+        "ripe",
+        "narrow",
+        "wise"
+      ],
+      "answer": "ripe",
+      "concepts": [
+        "word:ripe"
+      ]
+    },
+    {
+      "id": "m-mcq-moral",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "What does the story teach us?",
+      "options": [
+        "don't be greedy",
+        "climb trees",
+        "eat fast"
+      ],
+      "answer": "don't be greedy",
+      "concepts": [
+        "greedy"
+      ],
+      "reviewNote": "Check this is the moral as taught."
+    },
+    {
+      "id": "m-cw-ripe",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "The mango is ripe.",
+      "target": "ripe",
+      "instruction": "Change to the opposite",
+      "options": [
+        "unripe",
+        "sweet",
+        "yellow"
+      ],
+      "answer": "unripe",
+      "concepts": [
+        "word:ripe"
+      ]
+    },
+    {
+      "id": "m-cw-narrow",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "The jar has a narrow neck.",
+      "target": "narrow",
+      "instruction": "Change to the opposite",
+      "options": [
+        "wide",
+        "tall",
+        "long"
+      ],
+      "answer": "wide",
+      "concepts": [
+        "word:narrow"
+      ]
+    },
+    {
+      "id": "m-cw-happy",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "The monkey is happy.",
+      "target": "happy",
+      "instruction": "Change to the opposite",
+      "options": [
+        "sad",
+        "hungry",
+        "big"
+      ],
+      "answer": "sad",
+      "concepts": [
+        "word:happy"
+      ]
+    },
+    {
+      "id": "m-cw-wise",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "The old owl is wise.",
+      "target": "wise",
+      "instruction": "Change to the opposite",
+      "options": [
+        "foolish",
+        "brown",
+        "big"
+      ],
+      "answer": "foolish",
+      "concepts": [
+        "word:wise"
+      ]
+    },
+    {
+      "id": "m-tf-share",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Sharing food with friends is good.",
+      "answer": true,
+      "concepts": [
+        "good-bad"
+      ]
+    },
+    {
+      "id": "m-tf-steal",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Stealing food from a shop is good.",
+      "answer": false,
+      "explain": "Stealing is bad.",
+      "concepts": [
+        "good-bad"
+      ]
+    },
+    {
+      "id": "m-tf-ripe",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Ripe fruit is ready to eat.",
+      "answer": true,
+      "concepts": [
+        "word:ripe"
+      ]
+    },
+    {
+      "id": "m-tf-greedy",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A greedy person likes to share.",
+      "answer": false,
+      "explain": "A greedy person wants everything.",
+      "concepts": [
+        "greedy"
+      ]
+    },
+    {
+      "id": "m-tf-wide",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "The opposite of wide is narrow.",
+      "answer": true,
+      "concepts": [
+        "word:narrow"
+      ]
+    },
+    {
+      "id": "m-tf-wise",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "The opposite of wise is happy.",
+      "answer": false,
+      "explain": "The opposite of wise is foolish.",
+      "concepts": [
+        "word:wise"
+      ]
+    },
+    {
+      "id": "m-sort-good-bad",
+      "type": "sortBaskets",
+      "category": "goodOrBad",
+      "prompt": "Good or bad?",
+      "baskets": [
+        {
+          "id": "good",
+          "label": "Good",
+          "emoji": "😊"
+        },
+        {
+          "id": "bad",
+          "label": "Bad",
+          "emoji": "😟"
+        }
+      ],
+      "items": [
+        {
+          "text": "Sharing food with friends",
+          "basket": "good"
+        },
+        {
+          "text": "Stealing from a shop",
+          "basket": "bad"
+        },
+        {
+          "text": "Taking more than we need",
+          "basket": "bad"
+        },
+        {
+          "text": "Helping others",
+          "basket": "good"
+        },
+        {
+          "text": "Saying thank you",
+          "basket": "good"
+        },
+        {
+          "text": "Snatching a friend's toy",
+          "basket": "bad"
+        },
+        {
+          "text": "Waiting for our turn",
+          "basket": "good"
+        },
+        {
+          "text": "Grabbing all the sweets",
+          "basket": "bad"
+        }
+      ],
+      "concepts": [
+        "good-bad"
+      ]
+    }
+  ]
+}

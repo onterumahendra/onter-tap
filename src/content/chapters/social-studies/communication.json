@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "id": "social-studies/communication",
+  "subject": "social-studies",
+  "title": "Communication",
+  "emoji": "📮",
+  "order": 1,
+  "status": "draft",
+  "source": "Inspired by Bishop's Class 1 Social Studies Practice Worksheet 1, 11.12.2026",
+  "flashcards": [
+    {
+      "id": "card-communication",
+      "front": "*communication*",
+      "back": "talking and listening to share",
+      "image": "🗣️"
+    },
+    {
+      "id": "card-email",
+      "front": "*email*",
+      "back": "electronic mail",
+      "image": "📧"
+    },
+    {
+      "id": "card-internet",
+      "front": "*internet*",
+      "back": "sends email around the world",
+      "image": "🌍"
+    },
+    {
+      "id": "card-pigeon-post",
+      "front": "*pigeon post*",
+      "back": "pigeons carried letters long ago",
+      "image": "🕊️"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s-fg-pigeon",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "In olden days, a ___ bird carried messages.",
+      "options": [
+        "pigeon",
+        "radio",
+        "mobile"
+      ],
+      "answer": "pigeon",
+      "concepts": [
+        "pigeon"
+      ]
+    },
+    {
+      "id": "s-fg-mobile",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "We talk anytime, anywhere on a ___ phone.",
+      "options": [
+        "mobile",
+        "pigeon",
+        "newspaper"
+      ],
+      "answer": "mobile",
+      "concepts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "s-fg-radio",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "We hear songs and news on the ___.",
+      "options": [
+        "radio",
+        "pigeon",
+        "newspaper"
+      ],
+      "answer": "radio",
+      "concepts": [
+        "radio"
+      ]
+    },
+    {
+      "id": "s-fg-internet",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "We send emails through the ___.",
+      "options": [
+        "internet",
+        "pigeon",
+        "radio"
+      ],
+      "answer": "internet",
+      "concepts": [
+        "email"
+      ]
+    },
+    {
+      "id": "s-fg-newspaper",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Father reads the ___ every morning.",
+      "options": [
+        "newspaper",
+        "radio",
+        "pigeon"
+      ],
+      "answer": "newspaper",
+      "concepts": [
+        "newspaper"
+      ]
+    },
+    {
+      "id": "s-mcq-communication",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Sharing information with others is called?",
+      "options": [
+        "communication",
+        "transport",
+        "telephone"
+      ],
+      "answer": "communication",
+      "concepts": [
+        "communication"
+      ]
+    },
+    {
+      "id": "s-mcq-email",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Electronic mail is called?",
+      "options": [
+        "email",
+        "zmail",
+        "telegram"
+      ],
+      "answer": "email",
+      "concepts": [
+        "email"
+      ]
+    },
+    {
+      "id": "s-mcq-pigeon",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Long ago, pigeons delivered what?",
+      "options": [
+        "letters",
+        "gifts",
+        "parcels"
+      ],
+      "answer": "letters",
+      "concepts": [
+        "pigeon"
+      ]
+    },
+    {
+      "id": "s-mcq-what",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "What is communication?",
+      "options": [
+        "talk and listen",
+        "only shouting"
+      ],
+      "answer": "talk and listen",
+      "concepts": [
+        "communication"
+      ]
+    },
+    {
+      "id": "s-pp-call",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which one do we use to call?",
+      "options": [
+        {
+          "label": "mobile phone",
+          "image": "📱"
+        },
+        {
+          "label": "radio",
+          "image": "📻"
+        },
+        {
+          "label": "newspaper",
+          "image": "📰"
+        }
+      ],
+      "answer": "mobile phone",
+      "concepts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "s-pp-read",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which one do we read?",
+      "options": [
+        {
+          "label": "newspaper",
+          "image": "📰"
+        },
+        {
+          "label": "radio",
+          "image": "📻"
+        },
+        {
+          "label": "drum",
+          "image": "🥁"
+        }
+      ],
+      "answer": "newspaper",
+      "concepts": [
+        "newspaper"
+      ]
+    },
+    {
+      "id": "s-pp-listen",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which one do we listen to for news?",
+      "options": [
+        {
+          "label": "radio",
+          "image": "📻"
+        },
+        {
+          "label": "newspaper",
+          "image": "📰"
+        },
+        {
+          "label": "letter",
+          "image": "✉️"
+        }
+      ],
+      "answer": "radio",
+      "concepts": [
+        "radio"
+      ]
+    },
+    {
+      "id": "s-pp-pigeon",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which bird carried letters long ago?",
+      "options": [
+        {
+          "label": "pigeon",
+          "image": "🕊️"
+        },
+        {
+          "label": "peacock",
+          "image": "🦚"
+        },
+        {
+          "label": "parrot",
+          "image": "🦜"
+        }
+      ],
+      "answer": "pigeon",
+      "concepts": [
+        "pigeon"
+      ]
+    },
+    {
+      "id": "s-match-uses",
+      "type": "matchPairs",
+      "category": "match",
+      "prompt": "Match each one with its use.",
+      "pairs": [
+        {
+          "left": "newspaper",
+          "right": "read"
+        },
+        {
+          "left": "radio",
+          "right": "listen"
+        },
+        {
+          "left": "telephone",
+          "right": "talk"
+        }
+      ],
+      "reviewNote": "Kept to 3 pairs; mobile phone and TV could match more than one use."
+    },
+    {
+      "id": "s-sort-old-new",
+      "type": "sortBaskets",
+      "category": "sortIt",
+      "prompt": "Long ago or today?",
+      "baskets": [
+        {
+          "id": "old",
+          "label": "Long ago",
+          "emoji": "📜"
+        },
+        {
+          "id": "new",
+          "label": "Today",
+          "emoji": "📱"
+        }
+      ],
+      "items": [
+        {
+          "text": "Pigeon post",
+          "basket": "old"
+        },
+        {
+          "text": "Messenger on a horse",
+          "basket": "old"
+        },
+        {
+          "text": "Drum beats",
+          "basket": "old"
+        },
+        {
+          "text": "Email",
+          "basket": "new"
+        },
+        {
+          "text": "Video call",
+          "basket": "new"
+        },
+        {
+          "text": "Mobile phone",
+          "basket": "new"
+        }
+      ],
+      "reviewNote": "Check drum beats and messengers are taught as old ways."
+    },
+    {
+      "id": "s-tf-email",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "We can send an email to any country.",
+      "answer": true,
+      "concepts": [
+        "email"
+      ]
+    },
+    {
+      "id": "s-tf-radio",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A radio shows moving pictures.",
+      "answer": false,
+      "explain": "We listen to a radio.",
+      "concepts": [
+        "radio"
+      ]
+    },
+    {
+      "id": "s-tf-communication",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Communication means talking and listening.",
+      "answer": true,
+      "concepts": [
+        "communication"
+      ]
+    },
+    {
+      "id": "s-tf-pigeon",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Pigeons carried letters long ago.",
+      "answer": true,
+      "concepts": [
+        "pigeon"
+      ]
+    },
+    {
+      "id": "s-tf-newspaper",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "We read news in a newspaper.",
+      "answer": true,
+      "concepts": [
+        "newspaper"
+      ]
+    },
+    {
+      "id": "s-tf-mobile",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A mobile phone works only at home.",
+      "answer": false,
+      "explain": "We can use it anywhere.",
+      "concepts": [
+        "mobile"
+      ]
+    }
+  ]
+}

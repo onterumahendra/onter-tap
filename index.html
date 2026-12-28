@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Onter Tap: Tap. Learn. Repeat.</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Please enable JavaScript to use Onter Tap.</noscript>
+    <script>
+      // EC-W04: Tailwind v4 requires modern CSS colour support.
+      if (!window.CSS || !CSS.supports('color', 'oklch(0.5 0.1 200)')) {
+        const root = document.getElementById('root')
+        const message = document.createElement('p')
+        message.textContent = 'Please update your browser to use Onter Tap.'
+        if (root) root.hidden = true
+        document.body.append(message)
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
