@@ -1,0 +1,122 @@
+{
+  "answerNotInOptions": {
+    "id": "bad-answer",
+    "type": "mcq",
+    "category": "chooseAnswer",
+    "prompt": "Choose one.",
+    "options": ["yes", "no"],
+    "answer": "maybe"
+  },
+  "duplicateOptions": {
+    "id": "duplicate-options",
+    "type": "mcq",
+    "category": "chooseAnswer",
+    "prompt": "Choose one.",
+    "options": ["yes.", "YES", "no"],
+    "answer": "no"
+  },
+  "pictureAnswerNotInOptions": {
+    "id": "picture-answer",
+    "type": "picturePick",
+    "category": "pickPicture",
+    "prompt": "Pick a bird.",
+    "options": [
+      { "label": "parrot", "image": "🦜" },
+      { "label": "pigeon", "image": "🕊️" }
+    ],
+    "answer": "sparrow"
+  },
+  "fillGapWithoutGap": {
+    "id": "missing-gap",
+    "type": "fillGap",
+    "category": "fillBlanks",
+    "sentence": "A bird can fly.",
+    "options": ["bird", "fish"],
+    "answer": "bird"
+  },
+  "fillGapWithFourUnderscores": {
+    "id": "four-underscores",
+    "type": "fillGap",
+    "category": "fillBlanks",
+    "sentence": "A ____ can fly.",
+    "options": ["bird", "fish"],
+    "answer": "bird"
+  },
+  "changeWordMissingTarget": {
+    "id": "missing-target",
+    "type": "changeWord",
+    "category": "changeWord",
+    "sentence": "The day is bright.",
+    "target": "dark",
+    "instruction": "Change to the opposite",
+    "options": ["dark", "light"],
+    "answer": "dark"
+  },
+  "changeWordEqualAnswer": {
+    "id": "same-answer",
+    "type": "changeWord",
+    "category": "changeWord",
+    "sentence": "The day is bright.",
+    "target": "bright",
+    "instruction": "Change to the opposite",
+    "options": ["bright", "dark"],
+    "answer": "BRIGHT"
+  },
+  "matchDuplicateLeft": {
+    "id": "duplicate-left",
+    "type": "matchPairs",
+    "category": "match",
+    "prompt": "Match each word.",
+    "pairs": [
+      { "left": "cat", "right": "kitten" },
+      { "left": "Cat!", "right": "puppy" },
+      { "left": "bird", "right": "chick" }
+    ]
+  },
+  "matchDuplicateRight": {
+    "id": "duplicate-right",
+    "type": "matchPairs",
+    "category": "match",
+    "prompt": "Match each word.",
+    "pairs": [
+      { "left": "cat", "right": "young one" },
+      { "left": "dog", "right": "Young one!" },
+      { "left": "bird", "right": "chick" }
+    ]
+  },
+  "matchTooFewPairs": {
+    "id": "too-few-pairs",
+    "type": "matchPairs",
+    "category": "match",
+    "prompt": "Match each word.",
+    "pairs": [
+      { "left": "cat", "right": "kitten" },
+      { "left": "dog", "right": "puppy" }
+    ]
+  },
+  "sortInvalidBaskets": {
+    "id": "bad-sort",
+    "type": "sortBaskets",
+    "category": "sortIt",
+    "prompt": "Sort these items.",
+    "baskets": [
+      { "id": "good", "label": "Good", "emoji": "😊" },
+      { "id": "bad", "label": "Bad", "emoji": "😟" }
+    ],
+    "items": [{ "text": "One item", "basket": "unknown" }]
+  },
+  "sortDuplicateBaskets": {
+    "id": "duplicate-baskets",
+    "type": "sortBaskets",
+    "category": "sortIt",
+    "prompt": "Sort these items.",
+    "baskets": [
+      { "id": "good", "label": "Good", "emoji": "😊" },
+      { "id": "good", "label": "Also good", "emoji": "🙂" }
+    ],
+    "items": [
+      { "text": "First item", "basket": "good" },
+      { "text": "Second item", "basket": "good" }
+    ]
+  }
+}

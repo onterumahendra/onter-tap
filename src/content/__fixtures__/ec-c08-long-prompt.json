@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "computers/long-prompt",
+  "subject": "computers",
+  "title": "Long Prompt",
+  "emoji": "⭐",
+  "order": 1,
+  "status": "draft",
+  "source": "Invalid fixture",
+  "flashcards": [],
+  "questions": [
+    {
+      "id": "m-fg-ripe",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "one two three four five six seven eight nine ten eleven twelve thirteen",
+      "answer": true
+    }
+  ]
+}
