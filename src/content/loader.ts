@@ -77,6 +77,10 @@ export function getChapters(subjectId: string): Chapter[] {
   return chapters.filter((chapter) => chapter.subject === subjectId)
 }
 
+export function getAllChapters(): Chapter[] {
+  return [...chapters]
+}
+
 export function getChapter(id: string): Chapter | undefined {
   return chapters.find((chapter) => chapter.id === id)
 }
