@@ -20,5 +20,14 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['@testing-library/jest-dom/vitest'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/engine/**/*.ts'],
+      reporter: ['text', 'html', 'json', 'lcov'],
+      thresholds: {
+        lines: 95,
+        statements: 90,
+      },
+    },
   },
 })

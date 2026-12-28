@@ -5,7 +5,27 @@ import prettier from 'eslint-config-prettier'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'coverage'] },
+  {
+    files: ['src/engine/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react', message: 'src/engine must remain framework-free.' },
+            { name: 'react-dom', message: 'src/engine must remain framework-free.' },
+          ],
+          patterns: [
+            {
+              group: ['src/store/**', 'src/components/**'],
+              message: 'src/engine must not import stores or components.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   jsxA11y.flatConfigs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
