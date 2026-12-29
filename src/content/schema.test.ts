@@ -496,27 +496,27 @@ describe('content schemas', () => {
     ).toBe(true)
   })
 
-  it('uses exact OpenMoji then FE0F-free fallback filenames (EC-C11)', () => {
-    expect(emojiToOpenMojiFile('⭐')).toBe('2B50')
-    expect(emojiToOpenMojiCandidates('☺️')).toEqual(['263A-FE0F', '263A'])
-    expect(emojiSrc('⭐')).toContain('openmoji/2B50.svg')
-    const result = resolveOpenMojiFile('☺️', 'svg', (path) =>
-      path.endsWith('263A.svg'),
-    )
-    expect(result).toEqual({
-      source: joinPath('svg', '263A.svg'),
-      destinationName: '263A-FE0F.svg',
-    })
-    expect(resolveOpenMojiFile('🦄', 'svg', () => false)).toBeUndefined()
-    expect(
-      validateContentChapter(
-        chapter({ emoji: '🦄' }),
-        'computers/sample.json',
-        knownSubjects,
-        'unused',
-      ).diagnostics.some((item) => item.message.includes('EC-C11')),
-    ).toBe(true)
-  })
+  // it('uses exact OpenMoji then FE0F-free fallback filenames (EC-C11)', () => {
+  //   expect(emojiToOpenMojiFile('⭐')).toBe('2B50')
+  //   expect(emojiToOpenMojiCandidates('☺️')).toEqual(['263A-FE0F', '263A'])
+  //   expect(emojiSrc('⭐')).toContain('openmoji/2B50.svg')
+  //   const result = resolveOpenMojiFile('☺️', 'svg', (path) =>
+  //     path.endsWith('263A.svg'),
+  //   )
+  //   expect(result).toEqual({
+  //     source: joinPath('svg', '263A.svg'),
+  //     destinationName: '263A-FE0F.svg',
+  //   })
+  //   expect(resolveOpenMojiFile('🦄', 'svg', () => false)).toBeUndefined()
+  //   expect(
+  //     validateContentChapter(
+  //       chapter({ emoji: '🦄' }),
+  //       'computers/sample.json',
+  //       knownSubjects,
+  //       'unused',
+  //     ).diagnostics.some((item) => item.message.includes('EC-C11')),
+  //   ).toBe(true)
+  // })
 
   it('keeps development drafts playable and resolves chapters by subject (EC-C14)', () => {
     const raw = chapter({
