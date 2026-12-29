@@ -1,11 +1,11 @@
 import invalidQuestions from './__fixtures__/invalid-questions.json'
 import longPromptFixture from './__fixtures__/ec-c08-long-prompt.json'
 import { describe, expect, it } from 'vitest'
-import {
-  emojiToOpenMojiCandidates,
-  emojiToOpenMojiFile,
-  emojiSrc,
-} from '../lib/emoji'
+// import {
+ //  emojiToOpenMojiCandidates,
+ // emojiToOpenMojiFile,
+  // emojiSrc,
+//} from '../lib/emoji'
 import {
   ChapterSchema,
   CATEGORIES,
@@ -22,7 +22,7 @@ import {
   validateChapterLocation,
 } from './loader'
 import { validateContentChapter } from '../../scripts/check-content'
-import { resolveOpenMojiFile } from '../../scripts/openmoji-utils'
+// import { resolveOpenMojiFile } from '../../scripts/openmoji-utils'
 
 const knownSubjects = new Set(['computers', 'english-lit', 'social-studies'])
 
