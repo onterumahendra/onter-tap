@@ -1,0 +1,44 @@
+import { REPO_URL } from '../config'
+
+export interface FlagIssueItem {
+  globalId: string
+  chapter: string
+  prompt: string
+  answer: string
+  contentHash: string
+}
+
+function issueUrl(item: FlagIssueItem, reason: string, prompt: string): string {
+  const params = new URLSearchParams({
+    title: `Question feedback: ${item.globalId}`,
+    body: [
+      `Global ID: ${item.globalId}`,
+      `Chapter: ${item.chapter}`,
+      `Prompt: ${prompt}`,
+      `Correct answer: ${item.answer}`,
+      `Reason: ${reason}`,
+      `App version: ${__APP_VERSION__}`,
+      `Content hash: ${item.contentHash}`,
+    ].join('\n'),
+    labels: 'content',
+  })
+  return `${REPO_URL}/issues/new?${params.toString()}`
+}
+
+export function buildIssueUrl(item: FlagIssueItem, reason: string): string {
+  const fullUrl = issueUrl(item, reason, item.prompt)
+  if (fullUrl.length < 2000) return fullUrl
+
+  // EC-F03: keep the complete report URL below GitHub's 2,000-character limit.
+  let low = 0
+  let high = item.prompt.length
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2)
+    if (issueUrl(item, reason, `${item.prompt.slice(0, middle)}…`).length < 2000) {
+      low = middle
+    } else {
+      high = middle - 1
+    }
+  }
+  return issueUrl(item, reason, `${item.prompt.slice(0, low)}…`)
+}

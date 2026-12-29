@@ -1,5 +1,6 @@
 import { generateFromWordBank } from './wordbank'
 import type { Category, Chapter, Flashcard } from '../content/schema'
+import { buildDeck } from './learn'
 import { buildPool, countFlashcards } from './pool'
 import { weightedSampleWithoutReplacement, type Rng } from './rng'
 import { weightFor } from './repeat'
@@ -151,6 +152,41 @@ export function buildSession(input: BuildSessionInput): Session {
     answers: [],
     startedAt: input.now,
     contentHash,
+    seed,
+  }
+}
+
+export function buildLearnSession(
+  input: Omit<BuildSessionInput, 'categories' | 'mode'>,
+): Session {
+  const deck = buildDeck({
+    chapters: input.chapters,
+    count: input.count,
+    progress: input.progress,
+    rng: input.rng,
+    now: input.now,
+    includeDrafts: input.includeDrafts,
+  })
+  const seed = input.seed ?? 0
+  const chapterSlugs = input.chapters.map((chapter) =>
+    chapter.id.split('/')[1] ?? chapter.id,
+  )
+  return {
+    id: `session-${seed}-${input.now}`,
+    mode: 'learn',
+    subjectId:
+      input.subjectId ??
+      input.chapters[0]?.subject ??
+      '',
+    chapterSlugs,
+    items: deck.items,
+    learnDeck: deck,
+    index: 0,
+    answers: [],
+    startedAt: input.now,
+    contentHash:
+      input.contentHash ??
+      deck.items.map((item) => item.globalId).join('|'),
     seed,
   }
 }

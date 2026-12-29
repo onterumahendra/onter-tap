@@ -5,7 +5,7 @@ import type { SessionItem } from '../engine/types'
 import { buildQuestionSpeech } from '../lib/speech'
 import { useSettingsStore } from '../store/settings'
 
-export function useSpeech(item?: SessionItem) {
+export function useSpeech(item?: SessionItem, text?: string) {
   const location = useLocation()
   const speechRate = useSettingsStore((state) => state.speechRate)
   const [supported, setSupported] = useState<boolean | undefined>(undefined)
@@ -24,7 +24,7 @@ export function useSpeech(item?: SessionItem) {
 
   useEffect(() => {
     speech.cancel()
-  }, [item?.globalId, location.pathname])
+  }, [item?.globalId, location.pathname, text])
 
   useEffect(() => {
     const handleVisibility = () => {
@@ -36,9 +36,9 @@ export function useSpeech(item?: SessionItem) {
 
   const markTap = () => setHasTapped(true)
   const speak = () => {
-    if (!supported || !item) return
+    if (!supported || (!item && !text)) return
     markTap()
-    speech.speak(buildQuestionSpeech(item), speechRate)
+    speech.speak(text ?? (item ? buildQuestionSpeech(item) : ''), speechRate)
   }
 
   return { supported: supported === true, speak, markTap, hasTapped }

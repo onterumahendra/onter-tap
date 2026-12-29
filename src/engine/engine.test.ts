@@ -3,7 +3,7 @@ import { ChapterSchema, type Chapter, type Category, type GeneratedMcqQuestion, 
 import { mulberry32 } from './rng'
 import { buildPool, countByCategory, countFlashcards } from './pool'
 import { materialise } from './materialise'
-import { allowedCounts, availableCount, buildMistakesSession, buildSession, countLearnCards, getGeneratedFlashcards } from './session'
+import { allowedCounts, availableCount, buildLearnSession, buildMistakesSession, buildSession, countLearnCards, getGeneratedFlashcards } from './session'
 import { buildDeck, deckReducer, deckSummary } from './learn'
 import {
   attemptReducer,
@@ -291,6 +291,22 @@ describe('materialisation', () => {
 })
 
 describe('learn deck', () => {
+  it('creates Learn sessions from flashcards rather than practice questions', () => {
+    const source = chapter('computers/learn-session', 2)
+    const session = buildLearnSession({
+      chapters: [source],
+      count: 1,
+      rng: mulberry32(3),
+      now: 12,
+      seed: 3,
+      subjectId: 'computers',
+      contentHash: 'hash',
+    })
+    expect(session.mode).toBe('learn')
+    expect(session.items).toHaveLength(1)
+    expect(session.items[0]?.type).toBe('flashcard')
+  })
+
   it('handles a single card and actions after completion', () => {
     const source = chapter('computers/single', 0)
     source.flashcards = [{ id: 'only', front: 'Only', back: 'One' }]
@@ -305,14 +321,34 @@ describe('learn deck', () => {
     const one = chapter('computers/learn', 1)
     const deck = buildDeck({ chapters: [one], count: 'all', rng: mulberry32(5), now: 1 })
     expect(deck.items.length).toBe(2)
-    expect(deckSummary(deck)).toEqual({ knew: 0, stillLearning: 0, total: 0 })
+    expect(deckSummary(deck)).toEqual({ knew: 0, stillLearning: 0, total: 2 })
     const flipped = deckReducer(deck, { type: 'flip' })
     expect(flipped.flipped).toBe(true)
+    expect(deckReducer(flipped, { type: 'flip' }).flipped).toBe(false)
     const requeued = deckReducer(flipped, { type: 'stillLearning' })
-    expect(requeued.requeued.size).toBeLessThanOrEqual(1)
+    expect(requeued.requeued.length).toBeLessThanOrEqual(1)
     expect(deckReducer(requeued, { type: 'stillLearning' }).items).toBeDefined()
     const known = deckReducer(deckReducer(deck, { type: 'flip' }), { type: 'knew' })
     expect(deckSummary(known).knew).toBe(1)
+  })
+
+  it('re-queues a 🤔 card only once, then reports its final summary (EC-E15)', () => {
+    const source = chapter('computers/requeue', 0)
+    source.flashcards = [
+      { id: 'one', front: 'One', back: 'First' },
+      { id: 'two', front: 'Two', back: 'Second' },
+    ]
+    let deck = buildDeck({ chapters: [source], count: 'all', rng: mulberry32(1), now: 1 })
+    const requeuedId = deck.items[0]?.globalId
+    expect(requeuedId).toBeDefined()
+    deck = deckReducer(deck, { type: 'flip' })
+    deck = deckReducer(deck, { type: 'stillLearning' })
+    expect(deck.items).toHaveLength(2)
+    expect(deck.items.at(-1)?.globalId).toBe(requeuedId)
+    deck = deckReducer(deckReducer(deck, { type: 'flip' }), { type: 'knew' })
+    deck = deckReducer(deckReducer(deck, { type: 'flip' }), { type: 'stillLearning' })
+    expect(deck.finished).toBe(true)
+    expect(deckSummary(deck)).toEqual({ knew: 1, stillLearning: 2, total: 2 })
   })
 
   it('handles an empty deck', () => {

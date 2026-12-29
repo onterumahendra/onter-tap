@@ -56,6 +56,18 @@ export interface Session {
   startedAt: number
   contentHash: string
   seed: number
+  learnDeck?: LearnDeckSnapshot
+}
+
+export interface LearnDeckSnapshot {
+  items: SessionItem[]
+  index: number
+  flipped: boolean
+  requeued: string[]
+  knew: number
+  stillLearning: number
+  total: number
+  finished: boolean
 }
 
 export interface ProgressItem {

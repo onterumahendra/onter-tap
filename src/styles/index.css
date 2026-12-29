@@ -94,3 +94,23 @@ a:focus-visible,
   outline: 3px solid var(--color-feedback-selected);
   outline-offset: 2px;
 }
+
+/* EC-A04 is handled by the Learn card's motion-reduce utility variants. */
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .result-mistakes li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .result-full-more {
+    display: none;
+  }
+
+  .result-short-more {
+    display: block;
+  }
+}

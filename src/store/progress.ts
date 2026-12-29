@@ -27,6 +27,7 @@ export interface ProgressState {
   recordAnswer: (answer: Answer, now: number) => void
   recordCard: (globalId: string, firstTry: boolean, now: number) => void
   completeSession: (answers: Answer[], ms: number, now: number) => void
+  completeLearnSession: (ms: number, now: number) => void
   flag: (globalId: string, reason: string, now: number) => void
   unflag: (globalId: string) => void
   markReported: (globalId: string) => void
@@ -86,6 +87,21 @@ export const useProgressStore = create<ProgressState>()(
             totalStars: state.totalStars + stars,
             days: capDays(nextDays),
             lastResult: { answers: [...answers], completedAt: now },
+          }
+        }),
+      completeLearnSession: (ms, now) =>
+        set((state) => {
+          const key = localDayKey(new Date(now))
+          const day = state.days[key] ?? { sessions: 0, answered: 0, firstTry: 0, ms: 0 }
+          return {
+            days: capDays({
+              ...state.days,
+              [key]: {
+                ...day,
+                sessions: day.sessions + 1,
+                ms: day.ms + Math.max(0, ms),
+              },
+            }),
           }
         }),
       flag: (globalId, reason, now) =>

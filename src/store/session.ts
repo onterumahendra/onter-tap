@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-import type { Answer, Session } from '../engine/types'
+import type { Answer, LearnDeckSnapshot, Session } from '../engine/types'
 import { sessionSafeStorage } from './safeStorage'
 import { copy } from '../copy/en'
 import { getAllChapters } from '../content/loader'
@@ -13,6 +13,7 @@ interface SessionStoreState {
   answer: (answer: Answer) => void
   next: () => void
   skip: (answer: Answer) => void
+  updateLearnDeck: (deck: LearnDeckSnapshot) => void
   clear: () => void
   clearDiscardMessage: () => void
 }
@@ -48,9 +49,15 @@ export const useSessionStore = create<SessionStoreState>()(
       skip: (answer) =>
         set((state) => {
           if (!state.session) return state
+          // EC-F02: a flagged question is removed from the remaining count.
+          const items = state.session.items.filter(
+            (item) => item.globalId !== answer.globalId,
+          )
           return {
             session: {
               ...state.session,
+              items,
+              index: Math.min(state.session.index, Math.max(0, items.length - 1)),
               answers: [
                 ...state.session.answers.filter((entry) => entry.globalId !== answer.globalId),
                 answer,
@@ -58,6 +65,10 @@ export const useSessionStore = create<SessionStoreState>()(
             },
           }
         }),
+      updateLearnDeck: (learnDeck) =>
+        set((state) => state.session
+          ? { session: { ...state.session, learnDeck } }
+          : state),
       clear: () => set({ session: undefined }),
       clearDiscardMessage: () => set({ discardMessage: undefined }),
     }),

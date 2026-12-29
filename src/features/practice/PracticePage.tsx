@@ -8,13 +8,20 @@ import { useProgressStore } from '../../store/progress'
 import { useSettingsStore } from '../../store/settings'
 import { playCorrect, playTryAgain, playFinish } from '../../lib/sound'
 import { useSpeech } from '../../hooks/useSpeech'
+import { copy } from '../../copy/en'
+import { FlagSheet } from '../../components/ui/FlagSheet'
+import { getChapter } from '../../content/loader'
+import { questionDetails } from '../../lib/question'
+import type { FlagIssueItem } from '../../lib/flag'
 
 export function PracticePage() {
   const session = useSessionStore((state) => state.session)
   const sessionAnswer = useSessionStore((state) => state.answer)
   const sessionNext = useSessionStore((state) => state.next)
+  const sessionSkip = useSessionStore((state) => state.skip)
   const recordAnswer = useProgressStore((state) => state.recordAnswer)
   const completeSession = useProgressStore((state) => state.completeSession)
+  const flag = useProgressStore((state) => state.flag)
   const soundOn = useSettingsStore((state) => state.soundOn)
   const navigate = useNavigate()
   const [locked, setLocked] = useState(false)
@@ -23,11 +30,14 @@ export function PracticePage() {
   const [answer, setAnswer] = useState<{ firstTry: boolean; attempts: number }>()
   const [stopOpen, setStopOpen] = useState(false)
   const [flagOpen, setFlagOpen] = useState(false)
+  const [flagTarget, setFlagTarget] = useState<FlagIssueItem>()
+  const [finishAfterFlag, setFinishAfterFlag] = useState(false)
   const nextReadyAt = useRef(0)
   const mainRef = useRef<HTMLElement>(null)
   const lockedTimer = useRef<number | undefined>(undefined)
-  const blocker = useBlocker(({ currentLocation, nextLocation }) =>
-    nextLocation.pathname !== currentLocation.pathname,
+  // EC-I09: block browser Back while allowing the app's completion navigation.
+  const blocker = useBlocker(({ currentLocation, nextLocation, historyAction }) =>
+    historyAction === 'POP' && nextLocation.pathname !== currentLocation.pathname,
   )
   const item = session?.items[session.index]
   const speech = useSpeech(item)
@@ -62,7 +72,7 @@ export function PracticePage() {
     return () => window.removeEventListener('keydown', handleKey)
   }, [item?.globalId])
 
-  if (!session || !item) return null
+  if (!session) return null
 
   const lock = () => {
     setLocked(true)
@@ -95,7 +105,7 @@ export function PracticePage() {
   }
 
   const next = () => {
-    if (!answer || Date.now() < nextReadyAt.current) return
+    if (!item || !answer || Date.now() < nextReadyAt.current) return
     const now = Date.now()
     const recorded = { globalId: item.globalId, firstTry: answer.firstTry, attempts: answer.attempts }
     recordAnswer(recorded, now)
@@ -104,7 +114,8 @@ export function PracticePage() {
       const answers = [...session.answers.filter((entry) => entry.globalId !== item.globalId), recorded]
       completeSession(answers, Math.max(0, now - session.startedAt), now)
       void playFinish(soundOn)
-      navigate('/result')
+      // EC-N06: replace the finished session so Back returns to Setup.
+      navigate('/result', { replace: true })
       return
     }
     setFeedback('idle')
@@ -122,6 +133,38 @@ export function PracticePage() {
     if (blocker.state === 'blocked') blocker.proceed()
     navigate(`/s/${session.subjectId}/setup?c=${session.chapterSlugs.join(',')}`)
   }
+  const saveFlag = (reason: string) => {
+    if (!item) return
+    const now = Date.now()
+    const details = questionDetails(item)
+    const chapter = getChapter(item.chapterId)
+    flag(item.globalId, reason, now)
+    sessionSkip({
+      globalId: item.globalId,
+      firstTry: false,
+      attempts: 0,
+      skipped: true,
+    })
+    setFlagTarget({
+      globalId: item.globalId,
+      chapter: chapter?.title ?? item.chapterId,
+      prompt: details.prompt,
+      answer: details.answer,
+      contentHash: session.contentHash,
+    })
+    setFeedback('idle')
+    setAnswer(undefined)
+    setLiveText('')
+    const updatedSession = useSessionStore.getState().session
+    if (updatedSession?.items.length === 0) {
+      completeSession(
+        updatedSession.answers,
+        Math.max(0, now - updatedSession.startedAt),
+        now,
+      )
+      setFinishAfterFlag(true)
+    }
+  }
 
   const dots = session.items.map((entry, index) => (
     <span
@@ -137,25 +180,27 @@ export function PracticePage() {
       style={{ gridTemplateRows: 'auto 1fr auto' }}
     >
       <header className="flex min-h-14 items-center justify-between gap-2">
-        <Button variant="ghost" aria-label="Stop practice" onClick={() => setStopOpen(true)}>✖</Button>
+        <Button variant="ghost" aria-label={copy.stopPracticeLabel} onClick={() => setStopOpen(true)}>✖</Button>
         <div className="flex max-w-48 flex-wrap items-center justify-center gap-2" aria-label={`${session.index + 1} of ${session.items.length}`}>
           {dots}
         </div>
-        {speech.supported && <Button variant="ghost" aria-label="Read aloud" onClick={speech.speak}>🔊</Button>}
-        <Button variant="ghost" aria-label="Flag question" onClick={() => setFlagOpen(true)}>🚩</Button>
+        {speech.supported && <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>🔊</Button>}
+        <Button variant="ghost" aria-label={copy.flagQuestion} onClick={() => setFlagOpen(true)}>🚩</Button>
       </header>
 
       <main ref={mainRef} className="mx-auto flex min-h-0 w-full max-w-3xl items-center justify-center overflow-hidden py-2">
-        <div className="w-full">
-          <QuestionRenderer item={item} locked={locked} onFeedback={handleFeedback} />
-        </div>
+        {item && (
+          <div className="w-full">
+            <QuestionRenderer item={item} locked={locked} onFeedback={handleFeedback} />
+          </div>
+        )}
       </main>
 
       <footer className="mx-auto flex min-h-20 w-full max-w-3xl items-center justify-between gap-3">
         <div className="min-h-8 text-lg font-bold text-amber-800" aria-live="polite">
           {feedback === 'wrong' ? 'Try again 💛' : feedback === 'reveal' ? 'Here it is 👉' : feedback === 'correct' ? 'Correct!' : ''}
         </div>
-        {answer && (
+        {item && answer && (
           <Button onClick={next} className="min-w-32">
             {session.index + 1 === session.items.length ? 'See my stars ⭐' : 'Next →'}
           </Button>
@@ -163,15 +208,33 @@ export function PracticePage() {
       </footer>
       <div className="sr-only" aria-live="polite">{liveText}</div>
 
-      <Sheet title="Stop practice?" open={stopOpen || blocker.state === 'blocked'} onClose={keepGoing}>
+      <Sheet title={copy.stopPracticeTitle} open={stopOpen || blocker.state === 'blocked'} onClose={keepGoing}>
         <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={keepGoing}>Keep going</Button>
-          <Button onClick={stop}>Stop</Button>
+          <Button variant="secondary" onClick={keepGoing}>{copy.keepGoing}</Button>
+          <Button onClick={stop}>{copy.stop}</Button>
         </div>
       </Sheet>
-      <Sheet title="Problem with this question?" open={flagOpen} onClose={() => setFlagOpen(false)}>
-        <p>Flagging is coming soon.</p>
-      </Sheet>
+      {(flagTarget || item) && (
+        <FlagSheet
+          key={flagTarget?.globalId ?? item?.globalId}
+          item={flagTarget ?? {
+            globalId: item?.globalId ?? '',
+            chapter: item ? getChapter(item.chapterId)?.title ?? item.chapterId : '',
+            ...(item ? questionDetails(item) : { prompt: '', answer: '' }),
+            contentHash: session.contentHash,
+          }}
+          open={flagOpen}
+          onClose={() => {
+            setFlagOpen(false)
+            setFlagTarget(undefined)
+            if (finishAfterFlag) {
+              setFinishAfterFlag(false)
+              navigate('/result', { replace: true })
+            }
+          }}
+          onSave={saveFlag}
+        />
+      )}
     </div>
   )
 }

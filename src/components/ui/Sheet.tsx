@@ -7,9 +7,10 @@ interface SheetProps {
   open: boolean
   onClose: () => void
   children: ReactNode
+  cancelLabel?: string
 }
 
-export function Sheet({ title, open, onClose, children }: SheetProps) {
+export function Sheet({ title, open, onClose, children, cancelLabel = 'Cancel' }: SheetProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -54,7 +55,7 @@ export function Sheet({ title, open, onClose, children }: SheetProps) {
         <h2 className="mb-4 text-2xl font-bold">{title}</h2>
         {children}
         <div className="mt-4">
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button variant="secondary" onClick={onClose}>{cancelLabel}</Button>
         </div>
       </div>
     </div>,

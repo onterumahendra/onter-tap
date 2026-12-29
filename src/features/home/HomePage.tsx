@@ -5,7 +5,7 @@ import { randomSeed } from '../../lib/randomSeed'
 import { nowMilliseconds } from '../../lib/date'
 import { playableContentHash } from '../../lib/hash'
 import { buildPool } from '../../engine/pool'
-import { buildSession } from '../../engine/session'
+import { buildLearnSession, buildSession, countLearnCards } from '../../engine/session'
 import { mulberry32 } from '../../engine/rng'
 import { useSettingsStore } from '../../store/settings'
 import { useProgressStore } from '../../store/progress'
@@ -19,6 +19,7 @@ import { StarCount } from '../../components/ui/StarCount'
 export function HomePage() {
   const navigate = useNavigate()
   const totalStars = useProgressStore((state) => state.totalStars)
+  const flags = useProgressStore((state) => state.flags)
   const soundOn = useSettingsStore((state) => state.soundOn)
   const setSound = useSettingsStore((state) => state.setSound)
   const lastSetup = useSettingsStore((state) => state.lastSetup)
@@ -36,23 +37,29 @@ export function HomePage() {
         if (chapters.length === 0) return undefined
         const pool = buildPool(chapters, {
           categories: lastSetup.categoryMode === 'mix' ? 'mix' : lastSetup.categories,
+          flags,
           includeDrafts: import.meta.env.DEV,
         })
-        return { chapters, pool }
+        return {
+          chapters,
+          pool,
+          flashcardCount: countLearnCards(chapters, import.meta.env.DEV),
+        }
       })()
     : undefined
 
   const continueSession = () => {
     if (!lastSetup || !validContinue) return
     const seed = randomSeed()
-    const count = lastSetup.count === 'all'
+    const available = lastSetup.mode === 'learn'
+      ? validContinue.flashcardCount
+      : validContinue.pool.length
+    const count: number | 'all' = lastSetup.count === 'all'
       ? 'all'
-      : Math.min(lastSetup.count, validContinue.pool.length)
-    const session = buildSession({
+      : Math.min(lastSetup.count, available)
+    const sessionInput = {
       chapters: validContinue.chapters,
-      categories: lastSetup.categoryMode === 'mix' ? 'mix' : lastSetup.categories,
       count,
-      mode: lastSetup.mode,
       rng: mulberry32(seed),
       now: nowMilliseconds(),
       seed,
@@ -60,8 +67,15 @@ export function HomePage() {
       subjectId: lastSetup.subjectId,
       contentHash: playableContentHash(getAllChapters(), import.meta.env.DEV),
       progress: useProgressStore.getState().items,
-      flags: useProgressStore.getState().flags,
-    })
+    }
+    const session = lastSetup.mode === 'learn'
+      ? buildLearnSession(sessionInput)
+      : buildSession({
+          ...sessionInput,
+          categories: lastSetup.categoryMode === 'mix' ? 'mix' : lastSetup.categories,
+          mode: 'practice',
+          flags,
+        })
     setLastSetup({ ...lastSetup, count })
     start(session)
     navigate(lastSetup.mode === 'learn' ? '/learn' : '/play')
@@ -106,7 +120,7 @@ export function HomePage() {
           onClick={continueSession}
           className="mb-6 min-h-14 w-full rounded-3xl border-2 border-indigo-300 bg-indigo-50 px-4 py-3 text-left font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
         >
-          ▶ {copy.continueLabel}: {validContinue.chapters.map((chapter) => chapter.title).join(', ')} · {lastSetup.categoryMode === 'mix' ? copy.mix : copy.choose} · {lastSetup.count === 'all' ? copy.all : lastSetup.count}
+          ▶ {copy.continueLabel}: {validContinue.chapters.map((chapter) => chapter.title).join(', ')} · {lastSetup.mode === 'learn' ? copy.learn : lastSetup.categoryMode === 'mix' ? copy.mix : copy.choose} · {lastSetup.count === 'all' ? copy.all : lastSetup.count}
         </button>
       )}
 

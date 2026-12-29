@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { CATEGORIES, type Category } from '../../content/schema'
 import { getAllChapters, getChapters, getSubjects } from '../../content/loader'
-import { buildPool, countByCategory, countFlashcards } from '../../engine/pool'
-import { allowedCounts, availableCount, buildSession } from '../../engine/session'
+import { buildPool, countByCategory } from '../../engine/pool'
+import { allowedCounts, availableCount, buildLearnSession, buildSession, countLearnCards } from '../../engine/session'
 import { mulberry32 } from '../../engine/rng'
 import { randomSeed } from '../../lib/randomSeed'
 import { nowMilliseconds } from '../../lib/date'
@@ -47,7 +47,7 @@ export function SetupPage() {
   const progress = useProgressStore((state) => state.items)
   const flags = useProgressStore((state) => state.flags)
   const start = useSessionStore((state) => state.start)
-  const flashcardCount = countFlashcards(chapters)
+  const flashcardCount = countLearnCards(chapters, import.meta.env.DEV)
   const [mode, setMode] = useState<'practice' | 'learn'>(
     lastSetup?.subjectId === subjectId &&
     (lastSetup.mode !== 'learn' || flashcardCount > 0)
@@ -119,24 +119,25 @@ export function SetupPage() {
     const finalCount = mode === 'learn'
       ? (effectiveCount === 'all' ? 'all' : Math.min(effectiveCount, flashcardCount))
       : effectiveCount
-    const session = buildSession({
+    const sessionInput = {
       chapters,
-      categories: mode === 'learn'
-        ? 'mix'
-        : categoryMode === 'mix'
-          ? 'mix'
-          : selectedCategories,
       count: finalCount,
-      mode,
       progress,
-      flags,
       rng: mulberry32(seed),
       now: nowMilliseconds(),
       seed,
       includeDrafts: import.meta.env.DEV,
       subjectId,
       contentHash: playableContentHash(getAllChapters(), import.meta.env.DEV),
-    })
+    }
+    const session = mode === 'learn'
+      ? buildLearnSession(sessionInput)
+      : buildSession({
+          ...sessionInput,
+          categories: categoryMode === 'mix' ? 'mix' : selectedCategories,
+          mode,
+          flags,
+        })
     setLastSetup({
       subjectId,
       chapterSlugs: slugs,
@@ -230,7 +231,7 @@ export function SetupPage() {
         </div>
       </section>
 
-      {available === 0 && <InlineNotice>{copy.noQuestions}</InlineNotice>}
+      {available === 0 && <InlineNotice>{mode === 'learn' ? copy.noCards : copy.noQuestions}</InlineNotice>}
       {typeof count === 'number' && count < (lastSetup?.count === 'all' ? available : (lastSetup?.count ?? count)) && available > 0 && (
         <InlineNotice>{copy.onlyQuestions(count)}</InlineNotice>
       )}
