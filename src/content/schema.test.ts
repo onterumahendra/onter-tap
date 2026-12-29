@@ -540,6 +540,6 @@ describe('content schemas', () => {
   })
 })
 
-function joinPath(directory: string, file: string): string {
-  return `${directory}\\${file}`
-}
+// function joinPath(directory: string, file: string): string {
+//   return `${directory}\\${file}`
+// }
