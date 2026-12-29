@@ -3,11 +3,12 @@
 @theme {
   --font-andika: 'Andika', sans-serif;
   --tap: 56px;
-  --color-subject-computers: var(--color-sky-500);
+  /* EC-A05: text on each subject colour meets the 4.5:1 contrast minimum. */
+  --color-subject-computers: var(--color-sky-700);
   --color-subject-english-lit: var(--color-amber-500);
-  --color-subject-social-studies: var(--color-emerald-500);
-  --color-feedback-correct: var(--color-green-600);
-  --color-feedback-try: var(--color-amber-500);
+  --color-subject-social-studies: var(--color-emerald-700);
+  --color-feedback-correct: var(--color-green-700);
+  --color-feedback-try: var(--color-amber-800);
   --color-feedback-selected: var(--color-indigo-600);
   --animate-shake: shake 300ms ease-in-out;
   --animate-pop: pop 300ms ease-out;
@@ -93,6 +94,18 @@ a:focus-visible,
 [role='button']:focus-visible {
   outline: 3px solid var(--color-feedback-selected);
   outline-offset: 2px;
+}
+
+button:active:not(:disabled),
+a:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled),
+  a:active {
+    transform: none;
+  }
 }
 
 /* EC-A04 is handled by the Learn card's motion-reduce utility variants. */

@@ -61,7 +61,7 @@ export function ChaptersPage() {
               className="min-h-32 text-left"
             >
               <span className="flex items-start gap-3">
-                <Emoji emoji={chapter.emoji} label={chapter.title} className="h-10 w-10" />
+                <Emoji emoji={chapter.emoji} label={chapter.title} decorative className="h-10 w-10" />
                 <span>
                   <span className="block text-lg">{chapter.title}</span>
                   <span className="block text-sm font-normal">

@@ -10,9 +10,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const subjectClasses: Record<SubjectId, string> = {
-  computers: 'bg-sky-500 text-white border-sky-700',
+  computers: 'bg-sky-700 text-white border-sky-800',
   'english-lit': 'bg-amber-400 text-slate-950 border-amber-700',
-  'social-studies': 'bg-emerald-500 text-white border-emerald-700',
+  'social-studies': 'bg-emerald-700 text-white border-emerald-800',
 }
 
 export function Button({

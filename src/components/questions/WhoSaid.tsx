@@ -33,7 +33,7 @@ export function WhoSaid({ item, locked, onFeedback }: Props) {
         {available.map((speaker) => (
           <button key={speaker.name} type="button" disabled={locked || state.status === 'correct'}
             onClick={() => tap(speaker.name)} className="min-h-28 rounded-2xl border-2 border-slate-300 bg-white px-3 text-xl font-bold">
-            <Emoji emoji={speaker.image} label={speaker.name} className="mx-auto h-12 w-12" />
+            <Emoji emoji={speaker.image} label={speaker.name} decorative className="mx-auto h-12 w-12" />
             {speaker.name}
           </button>
         ))}

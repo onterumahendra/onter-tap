@@ -79,6 +79,7 @@ export const copy = {
   learnCardCount: (count: number) => `${count} cards`,
   learnProgress: (current: number, total: number) => `${current} / ${total}`,
   noMistakes: 'No mistakes to practise.',
+  loading: 'Loading…',
   emptyLearnDeck: 'No flashcards in these chapters',
   stopLearnLabel: 'Stop learning',
   resultTitle: 'Result',
@@ -90,4 +91,8 @@ export const copy = {
   readAloud: 'Read aloud',
   stopPracticeLabel: 'Stop practice',
   flagQuestion: 'Flag question',
+  updateReady: 'New questions ready.',
+  update: 'Update',
+  later: 'Later',
+  offline: 'Offline. Everything still works ✨',
 } as const

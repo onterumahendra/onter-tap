@@ -169,10 +169,11 @@ export function PracticePage() {
   const dots = session.items.map((entry, index) => (
     <span
       key={entry.globalId}
-      aria-label={`Question ${index + 1}${index === session.index ? ', current' : ''}`}
+      aria-hidden="true"
       className={`h-3 w-3 rounded-full ${index === session.index ? 'bg-indigo-600' : index < session.index ? 'bg-emerald-500' : 'bg-slate-300'}`}
     />
   ))
+  const progressMaximum = Math.max(1, session.items.length)
 
   return (
     <div
@@ -181,7 +182,14 @@ export function PracticePage() {
     >
       <header className="flex min-h-14 items-center justify-between gap-2">
         <Button variant="ghost" aria-label={copy.stopPracticeLabel} onClick={() => setStopOpen(true)}>✖</Button>
-        <div className="flex max-w-48 flex-wrap items-center justify-center gap-2" aria-label={`${session.index + 1} of ${session.items.length}`}>
+        <div
+          role="progressbar"
+          aria-label="Question progress"
+          aria-valuemin={1}
+          aria-valuemax={progressMaximum}
+          aria-valuenow={Math.min(session.index + 1, progressMaximum)}
+          className="flex max-w-48 flex-wrap items-center justify-center gap-2"
+        >
           {dots}
         </div>
         {speech.supported && <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>🔊</Button>}

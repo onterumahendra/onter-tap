@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { copy } from '../../copy/en'
 import { getAllChapters, getChapters, getSubjects } from '../../content/loader'
@@ -17,6 +18,7 @@ import { InlineNotice } from '../../components/ui/InlineNotice'
 import { StarCount } from '../../components/ui/StarCount'
 
 export function HomePage() {
+  const [online, setOnline] = useState(() => navigator.onLine)
   const navigate = useNavigate()
   const totalStars = useProgressStore((state) => state.totalStars)
   const flags = useProgressStore((state) => state.flags)
@@ -28,6 +30,17 @@ export function HomePage() {
   const clearDiscardMessage = useSessionStore((state) => state.clearDiscardMessage)
   const start = useSessionStore((state) => state.start)
   const subjects = getSubjects()
+
+  // EC-W02: keep the Home notice in sync with browser connectivity events.
+  useEffect(() => {
+    const updateOnline = () => setOnline(navigator.onLine)
+    window.addEventListener('online', updateOnline)
+    window.addEventListener('offline', updateOnline)
+    return () => {
+      window.removeEventListener('online', updateOnline)
+      window.removeEventListener('offline', updateOnline)
+    }
+  }, [])
 
   const validContinue = lastSetup
     ? (() => {
@@ -96,15 +109,16 @@ export function HomePage() {
             aria-label={soundOn ? 'Sound on' : 'Sound off'}
             onClick={() => setSound(!soundOn)}
           >
-            <Emoji emoji="🔊" label="Read aloud" className="h-6 w-6" />
+            <Emoji emoji="🔊" label="Read aloud" decorative className="h-6 w-6" />
           </Button>
           <Link className="min-h-14 min-w-14 rounded-2xl px-3 py-4 text-center font-bold" to="/progress" aria-label="Progress">
-            <Emoji emoji="📊" label="Progress" className="h-6 w-6" />
+            <Emoji emoji="📊" label="Progress" decorative className="h-6 w-6" />
           </Link>
         </div>
       </header>
 
       {!safeStorageStatus.isPersistent && <InlineNotice>{copy.storageWarning}</InlineNotice>}
+      {!online && <InlineNotice>{copy.offline}</InlineNotice>}
       {discardMessage && (
         <div className="mb-4">
           <InlineNotice>
@@ -131,7 +145,7 @@ export function HomePage() {
             to={`/s/${subject.id}`}
             className="min-h-32 rounded-3xl border-2 border-slate-200 bg-white p-5 text-center font-bold shadow-sm touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
           >
-            <Emoji emoji={subject.emoji} label={subject.title} className="mx-auto mb-2 h-12 w-12" />
+            <Emoji emoji={subject.emoji} label={subject.title} decorative className="mx-auto mb-2 h-12 w-12" />
             <span className="block text-xl">{subject.title}</span>
             <span className="mt-1 block text-sm font-normal text-slate-600">
               {getChapters(subject.id).length} chapters

@@ -142,14 +142,14 @@ export function LearnPage() {
               className="relative h-full w-full overflow-hidden rounded-3xl border-4 border-indigo-200 bg-white p-4 text-center shadow-lg touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
             >
               <span className={`absolute inset-0 transform-3d transition-transform duration-500 ${deck.flipped ? 'rotate-y-180' : ''} motion-reduce:transform-none motion-reduce:transition-none`}>
-                <span className={`absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300 motion-reduce:rotate-y-0 ${deck.flipped ? 'opacity-0 motion-reduce:opacity-0' : 'opacity-100 motion-reduce:opacity-100'} backface-hidden`}>
+                <span className={`absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300 motion-reduce:duration-150 motion-reduce:rotate-y-0 ${deck.flipped ? 'opacity-0 motion-reduce:opacity-0' : 'opacity-100 motion-reduce:opacity-100'} backface-hidden`}>
                   {current.image && (
-                    <Emoji emoji={current.image} label={current.front} className="max-h-24 max-w-full object-contain" />
+                    <Emoji emoji={current.image} label={current.front} decorative className="max-h-24 max-w-full object-contain" />
                   )}
                   <span className="break-words text-2xl font-bold sm:text-4xl">{current.front}</span>
                   <span className="text-sm font-bold text-indigo-700">{copy.tapToFlip}</span>
                 </span>
-                <span className={`absolute inset-0 flex items-center justify-center break-words p-4 text-2xl font-bold text-wrap-balance transition-opacity duration-300 sm:text-4xl motion-reduce:rotate-y-0 ${deck.flipped ? 'rotate-y-180 opacity-100 motion-reduce:opacity-100' : 'rotate-y-180 opacity-0 motion-reduce:opacity-0'} backface-hidden`}>
+                <span className={`absolute inset-0 flex items-center justify-center break-words p-4 text-2xl font-bold text-wrap-balance transition-opacity duration-300 motion-reduce:duration-150 sm:text-4xl motion-reduce:rotate-y-0 ${deck.flipped ? 'rotate-y-180 opacity-100 motion-reduce:opacity-100' : 'rotate-y-180 opacity-0 motion-reduce:opacity-0'} backface-hidden`}>
                   <span className="flex flex-col items-center gap-3">
                     <span>{current.back}</span>
                     <span className="text-sm font-bold text-indigo-700">{copy.tapToFlip}</span>
