@@ -154,9 +154,11 @@ export function SetupPage() {
 
   return (
     <div className="pb-32">
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-brand-700">{subject.title}</h1>
-        <HomeLink />
+      <header className="mb-4 flex flex-nowrap items-center justify-between gap-3">
+        <h1 className="min-w-0 flex-1 text-2xl font-bold leading-tight text-brand-700 sm:text-3xl">
+          {subject.title}
+        </h1>
+        <HomeLink compactOnMobile />
       </header>
       <div className="mb-6 flex flex-wrap gap-2">
         {chapters.map((chapter) => (

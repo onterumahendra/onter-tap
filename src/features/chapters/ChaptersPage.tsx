@@ -40,9 +40,11 @@ export function ChaptersPage() {
 
   return (
     <div className="pb-28">
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-brand-700">{subject.title}</h1>
-        <HomeLink />
+      <header className="mb-4 flex flex-nowrap items-center justify-between gap-3">
+        <h1 className="min-w-0 flex-1 text-2xl font-bold leading-tight text-brand-700 sm:text-3xl">
+          {subject.title}
+        </h1>
+        <HomeLink compactOnMobile />
       </header>
       <div className="mb-4 flex gap-2">
         <Button variant="secondary" onClick={() => setSelected(chapters.filter((chapter) => buildPool([chapter], { categories: 'mix', includeDrafts: import.meta.env.DEV }).length > 0).map((chapter) => slugFor(chapter.id)))}>
