@@ -118,7 +118,12 @@ export function HomePage() {
       </header>
 
       {!safeStorageStatus.isPersistent && <InlineNotice>{copy.storageWarning}</InlineNotice>}
-      {!online && <InlineNotice>{copy.offline}</InlineNotice>}
+      {!online && (
+        <InlineNotice>
+          {copy.offline}
+          <Emoji emoji="✨" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" />
+        </InlineNotice>
+      )}
       {discardMessage && (
         <div className="mb-4">
           <InlineNotice>
@@ -134,7 +139,8 @@ export function HomePage() {
           onClick={continueSession}
           className="mb-6 min-h-14 w-full rounded-3xl border-2 border-brand-300 bg-brand-50 px-4 py-3 text-left font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
         >
-          ▶ {copy.continueLabel}: {validContinue.chapters.map((chapter) => chapter.title).join(', ')} · {lastSetup.mode === 'learn' ? copy.learn : lastSetup.categoryMode === 'mix' ? copy.mix : copy.choose} · {lastSetup.count === 'all' ? copy.all : lastSetup.count}
+          <Emoji emoji="▶" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+          {copy.continueLabel}: {validContinue.chapters.map((chapter) => chapter.title).join(', ')} · {lastSetup.mode === 'learn' ? copy.learn : lastSetup.categoryMode === 'mix' ? copy.mix : copy.choose} · {lastSetup.count === 'all' ? copy.all : lastSetup.count}
         </button>
       )}
 

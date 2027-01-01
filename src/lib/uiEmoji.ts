@@ -18,4 +18,6 @@ export const UI_EMOJI = [
   '😊',
   '🤔',
   '👉',
+  '✨',
+  '▶',
 ] as const

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { startAttempt, tapAttempt, type AttemptState } from '../../engine/scoring'
 import { Markup } from './Markup'
+import { Emoji } from '../ui/Emoji'
 
 interface Props {
   item: Extract<SessionItem, { type: 'trueFalse' }>
@@ -30,9 +31,15 @@ export function TrueFalse({ item, locked, onFeedback }: Props) {
             data-correct={import.meta.env.VITE_E2E === '1' ? option === (item.answer ? 'True' : 'False') : undefined}
             data-testid={import.meta.env.VITE_E2E === '1' ? `option-${item.globalId}` : undefined}
             className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl font-bold touch-manipulation select-none">
-            {option === 'True' ? '✅ True' : '❌ False'}
+            {option === 'True' ? (
+              <><Emoji emoji="✅" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />True</>
+            ) : (
+              <><Emoji emoji="❌" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />False</>
+            )}
             {state.status === 'correct' && option === state.answer ? ' ✓' : ''}
-            {state.status === 'reveal' && option === state.answer ? ' 👉 Here it is' : ''}
+            {state.status === 'reveal' && option === state.answer ? (
+              <> <Emoji emoji="👉" label="" decorative className="inline-block h-[1em] w-[1em]" /> Here it is</>
+            ) : ''}
           </button>
         ))}
       </div>

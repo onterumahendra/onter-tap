@@ -16,6 +16,7 @@ import { Button } from '../../components/ui/Button'
 import { InlineNotice } from '../../components/ui/InlineNotice'
 import { StickyActionBar } from '../../components/ui/StickyActionBar'
 import { ToggleChip } from '../../components/ui/ToggleChip'
+import { Emoji } from '../../components/ui/Emoji'
 
 const categoryLabels: Record<Category, string> = {
   trueFalse: 'True or False',
@@ -168,10 +169,12 @@ export function SetupPage() {
         <h2 className="mb-2 text-xl font-bold">Mode</h2>
         <div className="flex flex-wrap gap-2">
           <ToggleChip pressed={mode === 'practice'} onClick={() => setMode('practice')}>
-            🎯 {copy.practice}
+            <Emoji emoji="🎯" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+            {copy.practice}
           </ToggleChip>
           <ToggleChip pressed={mode === 'learn'} disabled={flashcardCount === 0} onClick={() => setMode('learn')}>
-            📇 {copy.learn}
+            <Emoji emoji="📇" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+            {copy.learn}
           </ToggleChip>
         </div>
         {flashcardCount === 0 && <p className="mt-2 text-sm">{copy.noCards}</p>}
@@ -183,10 +186,12 @@ export function SetupPage() {
             <h2 className="mb-2 text-xl font-bold">Question types</h2>
             <div className="flex flex-wrap gap-2">
               <ToggleChip pressed={categoryMode === 'mix'} onClick={() => setCategoryMode('mix')}>
-                🎲 {copy.mix}
+                <Emoji emoji="🎲" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+                {copy.mix}
               </ToggleChip>
               <ToggleChip pressed={categoryMode === 'choose'} onClick={() => setCategoryMode('choose')}>
-                ✋ {copy.choose}
+                <Emoji emoji="✋" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+                {copy.choose}
               </ToggleChip>
             </div>
             {categoryMode === 'choose' && (
@@ -238,7 +243,8 @@ export function SetupPage() {
 
       <StickyActionBar>
         <Button className="w-full" onClick={handleStart} disabled={disabledStart}>
-          ▶ {copy.start}
+          <Emoji emoji="▶" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
+          {copy.start}
         </Button>
       </StickyActionBar>
     </div>

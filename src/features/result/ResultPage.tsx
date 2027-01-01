@@ -15,6 +15,7 @@ import { useProgressStore } from '../../store/progress'
 import { useSessionStore } from '../../store/session'
 import { useSettingsStore } from '../../store/settings'
 import type { SessionItem } from '../../engine/types'
+import { Emoji } from '../../components/ui/Emoji'
 
 function MistakeRow({ item }: { item: SessionItem }) {
   const details = questionDetails(item)
@@ -32,7 +33,7 @@ function MistakeRow({ item }: { item: SessionItem }) {
           aria-label={copy.readAloud}
           onClick={speech.speak}
         >
-          🔊
+          <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />
         </button>
       )}
     </li>
@@ -130,18 +131,28 @@ export function ResultPage() {
       <header className="mx-auto flex min-h-12 w-full max-w-3xl items-center justify-between gap-2">
         <h1 className="text-xl font-bold text-brand-800 sm:text-2xl">{copy.resultTitle}</h1>
         {summarySpeech.supported && (
-          <Button variant="ghost" aria-label={copy.readAloud} onClick={summarySpeech.speak}>🔊</Button>
+          <Button variant="ghost" aria-label={copy.readAloud} onClick={summarySpeech.speak}>
+            <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />
+          </Button>
         )}
       </header>
 
       <section className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-        <p className="text-3xl leading-none sm:text-4xl" aria-label={`${stars} stars`}>
-          {'⭐'.repeat(stars)}
+        <p className="text-3xl leading-none sm:text-4xl" role="img" aria-label={`${stars} stars`}>
+          {Array.from({ length: stars }, (_, index) => (
+            <Emoji key={index} emoji="⭐" label="" decorative className="inline-block h-[1em] w-[1em]" />
+          ))}
         </p>
         <p className="text-sm font-bold sm:text-base">{copy.resultMessage(correct, scored.length)}</p>
-        <p className="font-bold text-warning-800">{copy.stars(stars)}</p>
+        <p className="font-bold text-warning-800">
+          {copy.stars(stars)}
+          <Emoji emoji="⭐" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" />
+        </p>
         {(day?.ms ?? 0) >= 20 * 60 * 1000 && (
-          <p className="w-full text-xs font-bold text-success-800">{copy.breakNote}</p>
+          <p className="w-full text-xs font-bold text-success-800">
+            {copy.breakNote}
+            <Emoji emoji="🌳" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" />
+          </p>
         )}
       </section>
 
@@ -168,15 +179,18 @@ export function ResultPage() {
 
       <footer className="mx-auto grid w-full max-w-3xl grid-cols-3 gap-2 py-1">
         <Button className="min-w-0 px-1 text-xs sm:text-sm" onClick={() => newSession(false)}>
+          <Emoji emoji="🔁" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
           {copy.practiseAgain}
         </Button>
         {mistakes.length > 0 && (
           <Button variant="secondary" className="min-w-0 px-1 text-xs sm:text-sm" onClick={() => newSession(true)}>
+            <Emoji emoji="🎯" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
             {copy.practiseMistakes}
           </Button>
         )}
         <Button variant="ghost" className="min-w-0 px-1 text-xs sm:text-sm" onClick={() => navigate('/')}>
-          🏠 {copy.home}
+          <Emoji emoji="🏠" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
+          {copy.home}
         </Button>
       </footer>
     </div>

@@ -15,7 +15,6 @@ import { useSpeech } from '../../hooks/useSpeech'
 import { useProgressStore } from '../../store/progress'
 import { useSessionStore } from '../../store/session'
 import { useSettingsStore } from '../../store/settings'
-
 export function LearnPage() {
   const session = useSessionStore((state) => state.session)
   const start = useSessionStore((state) => state.start)
@@ -109,14 +108,23 @@ export function LearnPage() {
       style={{ gridTemplateRows: 'auto minmax(0, 1fr) auto' }}
     >
       <header className="mx-auto flex min-h-14 w-full max-w-3xl items-center justify-between gap-3">
-        <Button variant="ghost" aria-label={copy.stopLearnLabel} onClick={() => setStopOpen(true)}>✖</Button>
+        <Button variant="ghost" aria-label={copy.stopLearnLabel} onClick={() => setStopOpen(true)}>
+          <Emoji emoji="✖" label="" decorative className="h-6 w-6" />
+        </Button>
         <p className="font-bold" aria-label={deck.finished ? copy.learnSummary(summary.knew, summary.total) : copy.learnCardCount(deck.total)}>
           {deck.finished
-            ? copy.learnSummary(summary.knew, summary.total)
+            ? (
+                <>
+                  {copy.learnSummary(summary.knew, summary.total)}
+                  <Emoji emoji="🎉" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" />
+                </>
+              )
             : copy.learnProgress(deck.total - deck.items.length + deck.index + 1, deck.total)}
         </p>
         {speech.supported && (
-          <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>🔊</Button>
+          <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>
+            <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />
+          </Button>
         )}
       </header>
 
@@ -125,12 +133,15 @@ export function LearnPage() {
           <section className="flex w-full flex-col items-center gap-4 text-center" aria-live="polite">
             <h1 className="text-2xl font-bold text-brand-800 sm:text-4xl">
               {copy.learnSummary(summary.knew, summary.total)}
+              <Emoji emoji="🎉" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" />
             </h1>
             <Button className="w-full max-w-md" onClick={practiseThese}>
+              <Emoji emoji="🎯" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
               {copy.practiseTheseNow}
             </Button>
             <Button variant="secondary" className="w-full max-w-md" onClick={() => navigate('/')}>
-              🏠 {copy.home}
+              <Emoji emoji="🏠" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
+              {copy.home}
             </Button>
           </section>
         ) : current?.type === 'flashcard' ? (
@@ -166,8 +177,14 @@ export function LearnPage() {
       <footer className="mx-auto flex min-h-16 w-full max-w-3xl items-center justify-center gap-3">
         {!deck.finished && deck.flipped && (
           <div className="grid w-full grid-cols-2 gap-3">
-            <Button className="min-w-0 px-2" onClick={() => mark(true)}>{copy.knewIt}</Button>
-            <Button variant="secondary" className="min-w-0 px-2" onClick={() => mark(false)}>{copy.stillLearning}</Button>
+            <Button className="min-w-0 px-2" onClick={() => mark(true)}>
+              <Emoji emoji="😊" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
+              {copy.knewIt}
+            </Button>
+            <Button variant="secondary" className="min-w-0 px-2" onClick={() => mark(false)}>
+              <Emoji emoji="🤔" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />
+              {copy.stillLearning}
+            </Button>
           </div>
         )}
       </footer>

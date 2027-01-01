@@ -54,7 +54,7 @@ describe('LearnPage', () => {
     expect(useSessionStore.getState().session?.learnDeck?.flipped).toBe(true)
     await user.click(screen.getByRole('button', { name: /I knew it/ }))
 
-    expect(screen.getByRole('heading', { name: 'You knew 1 of 1 🎉' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'You knew 1 of 1' })).toBeTruthy()
     expect(useSessionStore.getState().session?.learnDeck?.finished).toBe(true)
     expect(useProgressStore.getState().items[session.items[0]?.globalId ?? '']?.correct).toBe(1)
     expect(useProgressStore.getState().totalStars).toBe(0)

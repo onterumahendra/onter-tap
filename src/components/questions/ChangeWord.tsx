@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { startAttempt, tapAttempt, type AttemptState } from '../../engine/scoring'
+import { Emoji } from '../ui/Emoji'
 
 interface Props {
   item: Extract<SessionItem, { type: 'changeWord' }>
@@ -32,7 +33,10 @@ export function ChangeWord({ item, locked, onFeedback }: Props) {
         {item.options.map((option) => (
           <button key={option} type="button" disabled={locked || state.wrongOptions.includes(option) || state.status === 'correct' || (state.status === 'reveal' && option !== state.answer)}
             onClick={() => tap(option)} className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl font-bold">
-            {option}{state.status === 'reveal' && option === state.answer ? ' 👉' : ''}
+            {option}
+            {state.status === 'reveal' && option === state.answer ? (
+              <> <Emoji emoji="👉" label="" decorative className="inline-block h-[1em] w-[1em]" /></>
+            ) : ''}
           </button>
         ))}
       </div>

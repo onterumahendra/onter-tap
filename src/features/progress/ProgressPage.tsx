@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Button } from '../../components/ui/Button'
 import { InlineNotice } from '../../components/ui/InlineNotice'
 import { Sheet } from '../../components/ui/Sheet'
@@ -16,6 +17,7 @@ import { questionDetails } from '../../lib/question'
 import { useSpeech } from '../../hooks/useSpeech'
 import { useProgressStore } from '../../store/progress'
 import { safeStorageStatus } from '../../store/safeStorage'
+import { Emoji } from '../../components/ui/Emoji'
 
 interface ProgressEntry {
   globalId: string
@@ -139,7 +141,9 @@ export function ProgressPage() {
       <header className="mb-4 flex items-center justify-between gap-3">
         <h1 className="text-3xl font-bold text-brand-700">{copy.progress}</h1>
         {progressSpeech.supported && (
-          <Button variant="ghost" aria-label={copy.readAloud} onClick={progressSpeech.speak}>🔊</Button>
+          <Button variant="ghost" aria-label={copy.readAloud} onClick={progressSpeech.speak}>
+            <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />
+          </Button>
         )}
       </header>
       {!safeStorageStatus.isPersistent && (
@@ -147,7 +151,10 @@ export function ProgressPage() {
       )}
 
       <section aria-label="Progress summary" className="mb-6 grid grid-cols-2 gap-3">
-        <SummaryCard label={copy.progressStars} value={`⭐ ${totalStars}`} />
+        <SummaryCard
+          label={copy.progressStars}
+          value={<><Emoji emoji="⭐" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />{totalStars}</>}
+        />
         <SummaryCard label={copy.currentStreak} value={copy.streakDays(streak(days, today))} />
         <SummaryCard label={copy.sessionsThisWeek} value={String(sessionsThisWeek)} />
         <SummaryCard label={copy.firstTryAccuracy} value={`${accuracy}%`} />
@@ -271,7 +278,7 @@ export function ProgressPage() {
   )
 }
 
-function SummaryCard({ label, value }: { label: string; value: string }) {
+function SummaryCard({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="rounded-2xl border border-neutral-200 bg-white p-3">
       <p className="text-sm text-neutral-700">{label}</p>

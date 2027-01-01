@@ -13,6 +13,7 @@ import { FlagSheet } from '../../components/ui/FlagSheet'
 import { getChapter } from '../../content/loader'
 import { questionDetails } from '../../lib/question'
 import type { FlagIssueItem } from '../../lib/flag'
+import { Emoji } from '../../components/ui/Emoji'
 
 export function PracticePage() {
   const session = useSessionStore((state) => state.session)
@@ -181,7 +182,9 @@ export function PracticePage() {
       style={{ gridTemplateRows: 'auto 1fr auto' }}
     >
       <header className="flex min-h-14 items-center justify-between gap-2">
-        <Button variant="ghost" aria-label={copy.stopPracticeLabel} onClick={() => setStopOpen(true)}>✖</Button>
+        <Button variant="ghost" aria-label={copy.stopPracticeLabel} onClick={() => setStopOpen(true)}>
+          <Emoji emoji="✖" label="" decorative className="h-6 w-6" />
+        </Button>
         <div
           role="progressbar"
           aria-label="Question progress"
@@ -192,8 +195,12 @@ export function PracticePage() {
         >
           {dots}
         </div>
-        {speech.supported && <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>🔊</Button>}
-        <Button variant="ghost" aria-label={copy.flagQuestion} onClick={() => setFlagOpen(true)}>🚩</Button>
+        {speech.supported && <Button variant="ghost" aria-label={copy.readAloud} onClick={speech.speak}>
+          <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />
+        </Button>}
+        <Button variant="ghost" aria-label={copy.flagQuestion} onClick={() => setFlagOpen(true)}>
+          <Emoji emoji="🚩" label="" decorative className="h-6 w-6" />
+        </Button>
       </header>
 
       <main ref={mainRef} className="mx-auto flex min-h-0 w-full max-w-3xl items-center justify-center overflow-hidden py-2">
@@ -206,11 +213,17 @@ export function PracticePage() {
 
       <footer className="mx-auto flex min-h-20 w-full max-w-3xl items-center justify-between gap-3">
         <div className="min-h-8 text-lg font-bold text-warning-800" aria-live="polite">
-          {feedback === 'wrong' ? 'Try again 💛' : feedback === 'reveal' ? 'Here it is 👉' : feedback === 'correct' ? 'Correct!' : ''}
+          {feedback === 'wrong' ? (
+            <><Emoji emoji="💛" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />Try again</>
+          ) : feedback === 'reveal' ? (
+            <>Here it is <Emoji emoji="👉" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
+          ) : feedback === 'correct' ? 'Correct!' : ''}
         </div>
         {item && answer && (
           <Button onClick={next} className="min-w-32">
-            {session.index + 1 === session.items.length ? 'See my stars ⭐' : 'Next →'}
+            {session.index + 1 === session.items.length ? (
+              <>See my stars <Emoji emoji="⭐" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
+            ) : 'Next →'}
           </Button>
         )}
       </footer>
