@@ -16,17 +16,17 @@
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
-    <title>Onter Tap: Tap. Learn. Repeat.</title>
+    <title>__APP_TITLE__</title>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Please enable JavaScript to use Onter Tap.</noscript>
+    <noscript>__NOSCRIPT_MESSAGE__</noscript>
     <script>
       // EC-W04: Tailwind v4 requires modern CSS colour support.
       if (!window.CSS || !CSS.supports('color', '__APP_MODERN_COLOR__')) {
         const root = document.getElementById('root')
         const message = document.createElement('p')
-        message.textContent = 'Please update your browser to use Onter Tap.'
+        message.textContent = '__BROWSER_UPDATE_MESSAGE__'
         if (root) root.hidden = true
         document.body.append(message)
       }

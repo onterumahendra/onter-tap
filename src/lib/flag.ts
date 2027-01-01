@@ -1,4 +1,5 @@
 import { REPO_URL } from '../config'
+import { copy } from '../copy/en'
 
 export interface FlagIssueItem {
   globalId: string
@@ -10,15 +11,15 @@ export interface FlagIssueItem {
 
 function issueUrl(item: FlagIssueItem, reason: string, prompt: string): string {
   const params = new URLSearchParams({
-    title: `Question feedback: ${item.globalId}`,
+    title: copy.issueTitle(item.globalId),
     body: [
-      `Global ID: ${item.globalId}`,
-      `Chapter: ${item.chapter}`,
-      `Prompt: ${prompt}`,
-      `Correct answer: ${item.answer}`,
-      `Reason: ${reason}`,
-      `App version: ${__APP_VERSION__}`,
-      `Content hash: ${item.contentHash}`,
+      copy.issueGlobalId(item.globalId),
+      copy.issueChapter(item.chapter),
+      copy.issuePrompt(prompt),
+      copy.issueAnswer(item.answer),
+      copy.issueReason(reason),
+      copy.issueVersion(__APP_VERSION__),
+      copy.issueContentHash(item.contentHash),
     ].join('\n'),
     labels: 'content',
   })

@@ -138,7 +138,7 @@ export function ResultPage() {
       </header>
 
       <section className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-        <p className="text-3xl leading-none sm:text-4xl" role="img" aria-label={`${stars} stars`}>
+        <p className="text-3xl leading-none sm:text-4xl" role="img" aria-label={copy.starsLabel(stars)}>
           {Array.from({ length: stars }, (_, index) => (
             <Emoji key={index} emoji="⭐" label="" decorative className="inline-block h-[1em] w-[1em]" />
           ))}

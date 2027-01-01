@@ -1,4 +1,5 @@
 import type { SessionItem } from '../engine/types'
+import { copy } from '../copy/en'
 
 export type SpeechSupport = 'checking' | 'supported' | 'unsupported'
 
@@ -24,21 +25,21 @@ export function chooseSpeechVoice(
 }
 
 export function buildQuestionSpeech(item: SessionItem): string {
-  if (item.type === 'trueFalse') return 'True or false?'
-  if (item.type === 'matchPairs') return `${cleanSpeechText(item.prompt)}. Match one item on the left with one item on the right.`
-  if (item.type === 'sortBaskets') return `${cleanSpeechText(item.prompt)}. Choose one basket.`
-  if (item.type === 'whoSaid') return `${cleanSpeechText(item.quote)}. Is it: ${item.speakers.map((speaker) => speaker.name).join(', ')}?`
+  if (item.type === 'trueFalse') return copy.trueOrFalseQuestion
+  if (item.type === 'matchPairs') return copy.matchPairsSpeech(cleanSpeechText(item.prompt))
+  if (item.type === 'sortBaskets') return copy.sortBasketsSpeech(cleanSpeechText(item.prompt))
+  if (item.type === 'whoSaid') return copy.whoSaidSpeech(cleanSpeechText(item.quote), item.speakers.map((speaker) => speaker.name).join(', '))
   if (item.type === 'flashcard') return cleanSpeechText(item.front)
   if (item.type === 'picturePick') {
-    return `${cleanSpeechText(item.prompt)}. Is it: ${item.options.map((option) => option.label).join(', ')}?`
+    return copy.speechOptions(cleanSpeechText(item.prompt), item.options.map((option) => option.label).join(', '))
   }
   if (item.type === 'fillGap') {
-    return `${cleanSpeechText(item.sentence.replace('___', 'blank'))}. Is it: ${item.options.join(', ')}?`
+    return copy.speechOptions(cleanSpeechText(item.sentence.replace('___', 'blank')), item.options.join(', '))
   }
   if (item.type === 'changeWord') {
-    return `${cleanSpeechText(item.sentence)}. ${cleanSpeechText(item.instruction)}. Is it: ${item.options.join(', ')}?`
+    return copy.speechOptions(`${cleanSpeechText(item.sentence)}. ${cleanSpeechText(item.instruction)}`, item.options.join(', '))
   }
-  return `${cleanSpeechText(item.prompt)}. Is it: ${item.options.join(', ')}?`
+  return copy.speechOptions(cleanSpeechText(item.prompt), item.options.join(', '))
 }
 
 export class SpeechController {

@@ -56,11 +56,11 @@ export function PracticePage() {
         options[Number(event.key) - 1]?.click()
       } else if (event.key.toLowerCase() === 't') {
         const button = Array.from(document.querySelectorAll<HTMLButtonElement>('main button'))
-          .find((entry) => entry.textContent?.includes('True'))
+          .find((entry) => entry.textContent?.includes(copy.trueValue))
         button?.click()
       } else if (event.key.toLowerCase() === 'f') {
         const button = Array.from(document.querySelectorAll<HTMLButtonElement>('main button'))
-          .find((entry) => entry.textContent?.includes('False'))
+          .find((entry) => entry.textContent?.includes(copy.falseValue))
         button?.click()
       } else if (event.key === 'Escape') {
         setStopOpen(true)
@@ -89,19 +89,19 @@ export function PracticePage() {
     lock()
     if (status === 'wrong') {
       setFeedback('wrong')
-      setLiveText('Try again')
+      setLiveText(copy.tryAgainFeedback)
       void playTryAgain(soundOn)
       return
     }
     if (status === 'reveal') {
       setFeedback('reveal')
-      setLiveText('The answer is ready')
+      setLiveText(copy.answerReady)
       return
     }
     setFeedback('correct')
     setAnswer({ firstTry, attempts })
     nextReadyAt.current = Date.now() + 400
-    setLiveText('Correct!')
+    setLiveText(copy.correctFeedback)
     void playCorrect(soundOn)
   }
 
@@ -187,7 +187,7 @@ export function PracticePage() {
         </Button>
         <div
           role="progressbar"
-          aria-label="Question progress"
+          aria-label={copy.questionProgress}
           aria-valuemin={1}
           aria-valuemax={progressMaximum}
           aria-valuenow={Math.min(session.index + 1, progressMaximum)}
@@ -214,16 +214,16 @@ export function PracticePage() {
       <footer className="mx-auto flex min-h-20 w-full max-w-3xl items-center justify-between gap-3">
         <div className="min-h-8 text-lg font-bold text-warning-800" aria-live="polite">
           {feedback === 'wrong' ? (
-            <><Emoji emoji="💛" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />Try again</>
+            <><Emoji emoji="💛" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />{copy.tryAgainFeedback}</>
           ) : feedback === 'reveal' ? (
-            <>Here it is <Emoji emoji="👉" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
-          ) : feedback === 'correct' ? 'Correct!' : ''}
+            <>{copy.hereItIs} <Emoji emoji="👉" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
+          ) : feedback === 'correct' ? copy.correctFeedback : ''}
         </div>
         {item && answer && (
           <Button onClick={next} className="min-w-32">
             {session.index + 1 === session.items.length ? (
-              <>See my stars <Emoji emoji="⭐" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
-            ) : 'Next →'}
+              <>{copy.seeMyStars} <Emoji emoji="⭐" label="" decorative className="ml-1 inline-block h-[1em] w-[1em]" /></>
+            ) : copy.nextWithArrow}
           </Button>
         )}
       </footer>

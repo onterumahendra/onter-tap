@@ -1,4 +1,5 @@
 import type { SessionItem } from '../engine/types'
+import { copy } from '../copy/en'
 
 export interface QuestionDetails {
   prompt: string
@@ -10,7 +11,7 @@ export function questionDetails(item: SessionItem): QuestionDetails {
     case 'flashcard':
       return { prompt: item.front, answer: item.back }
     case 'trueFalse':
-      return { prompt: item.prompt, answer: item.answer ? 'True' : 'False' }
+      return { prompt: item.prompt, answer: item.answer ? copy.trueValue : copy.falseValue }
     case 'mcq':
       return {
         prompt: item.prompt,

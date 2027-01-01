@@ -1,6 +1,7 @@
 import { shuffle, sample, type Rng } from './rng'
 import type { PoolItem, SessionItem } from './types'
 import type { Question } from '../content/schema'
+import { copy } from '../copy/en'
 
 export function materialise(poolItem: PoolItem, rng: Rng): SessionItem {
   const item = poolItem.item
@@ -16,7 +17,7 @@ export function materialise(poolItem: PoolItem, rng: Rng): SessionItem {
     return { ...base, type: 'flashcard', front: item.front, back: item.back, image: item.image }
   }
   if (item.type === 'trueFalse') {
-    return { ...base, type: 'trueFalse', prompt: item.prompt, answer: item.answer, options: ['True', 'False'], answerIndex: item.answer ? 0 : 1 }
+    return { ...base, type: 'trueFalse', prompt: item.prompt, answer: item.answer, options: [copy.trueValue, copy.falseValue], answerIndex: item.answer ? 0 : 1 }
   }
   if (item.type === 'mcq') {
     const mcq = item as Extract<Question, { type: 'mcq' }>

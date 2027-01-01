@@ -19,18 +19,18 @@ import { ToggleChip } from '../../components/ui/ToggleChip'
 import { Emoji } from '../../components/ui/Emoji'
 
 const categoryLabels: Record<Category, string> = {
-  trueFalse: 'True or False',
-  fillBlanks: 'Fill in the blanks',
-  chooseAnswer: 'Choose the answer',
-  pickPicture: 'Pick the picture',
-  oneWord: 'One word',
-  opposites: 'Opposites',
-  meanings: 'Word meanings',
-  match: 'Match it',
-  goodOrBad: 'Good or Bad',
-  sortIt: 'Sort it',
-  whoSaid: 'Who said it',
-  changeWord: 'Change the word',
+  trueFalse: copy.categoryLabels.trueFalse,
+  fillBlanks: copy.categoryLabels.fillBlanks,
+  chooseAnswer: copy.categoryLabels.chooseAnswer,
+  pickPicture: copy.categoryLabels.pickPicture,
+  oneWord: copy.categoryLabels.oneWord,
+  opposites: copy.categoryLabels.opposites,
+  meanings: copy.categoryLabels.meanings,
+  match: copy.categoryLabels.match,
+  goodOrBad: copy.categoryLabels.goodOrBad,
+  sortIt: copy.categoryLabels.sortIt,
+  whoSaid: copy.categoryLabels.whoSaid,
+  changeWord: copy.categoryLabels.changeWord,
 }
 
 export function SetupPage() {
@@ -166,7 +166,7 @@ export function SetupPage() {
       </div>
 
       <section className="mb-6">
-        <h2 className="mb-2 text-xl font-bold">Mode</h2>
+        <h2 className="mb-2 text-xl font-bold">{copy.mode}</h2>
         <div className="flex flex-wrap gap-2">
           <ToggleChip pressed={mode === 'practice'} onClick={() => setMode('practice')}>
             <Emoji emoji="🎯" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
@@ -183,7 +183,7 @@ export function SetupPage() {
       {mode === 'practice' && (
         <>
           <section className="mb-6">
-            <h2 className="mb-2 text-xl font-bold">Question types</h2>
+            <h2 className="mb-2 text-xl font-bold">{copy.questionTypes}</h2>
             <div className="flex flex-wrap gap-2">
               <ToggleChip pressed={categoryMode === 'mix'} onClick={() => setCategoryMode('mix')}>
                 <Emoji emoji="🎲" label="" decorative className="mr-1 inline-block h-[1em] w-[1em] align-[-0.12em]" />
@@ -215,7 +215,7 @@ export function SetupPage() {
       )}
 
       <section className="mb-6">
-        <h2 className="mb-2 text-xl font-bold">How many</h2>
+        <h2 className="mb-2 text-xl font-bold">{copy.howMany}</h2>
         <div className="flex flex-wrap gap-2">
           {available > 0 && available < 5 ? (
             <ToggleChip pressed={count === 'all'} onClick={() => setCount('all')}>

@@ -3,6 +3,7 @@ import type { SessionItem } from '../../engine/types'
 import { startAttempt, tapAttempt, type AttemptState } from '../../engine/scoring'
 import { Markup } from './Markup'
 import { Emoji } from '../ui/Emoji'
+import { copy } from '../../copy/en'
 
 interface Props {
   item: Extract<SessionItem, { type: 'mcq' }>
@@ -37,7 +38,7 @@ export function Mcq({ item, locked, onFeedback }: Props) {
               {option}
               {state.status === 'correct' && option === state.answer ? ' ✓' : ''}
               {state.status === 'reveal' && option === state.answer ? (
-                <> <Emoji emoji="👉" label="" decorative className="inline-block h-[1em] w-[1em]" /> Here it is</>
+                <> <Emoji emoji="👉" label="" decorative className="inline-block h-[1em] w-[1em]" /> {copy.hereItIs}</>
               ) : ''}
             </button>
           )

@@ -6,6 +6,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 import { appPalette } from './src/theme/palette.ts'
+import { copy } from './src/copy/en.ts'
 
 const packageJson = JSON.parse(
   readFileSync(
@@ -29,6 +30,9 @@ export default defineConfig({
         return html
           .replaceAll('__APP_SURFACE_COLOR__', appPalette.surface)
           .replaceAll('__APP_MODERN_COLOR__', appPalette.modernOklch)
+          .replaceAll('__APP_TITLE__', copy.appTitle)
+          .replaceAll('__NOSCRIPT_MESSAGE__', copy.noscriptMessage)
+          .replaceAll('__BROWSER_UPDATE_MESSAGE__', copy.browserUpdateMessage)
       },
     },
     react(),

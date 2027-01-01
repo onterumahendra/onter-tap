@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { startWhoSaidAttempt, whoSaidAttemptReducer, type WhoSaidAttemptState } from '../../engine/scoring'
 import { Emoji } from '../ui/Emoji'
+import { copy } from '../../copy/en'
 
 interface Props {
   item: Extract<SessionItem, { type: 'whoSaid' }>
@@ -26,7 +27,7 @@ export function WhoSaid({ item, locked, onFeedback }: Props) {
   return (
     <div>
       <h2 tabIndex={-1} className="mb-3 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">
-        {listeners ? 'Said to whom?' : item.quote}
+        {listeners ? copy.saidToWhom : item.quote}
       </h2>
       {!listeners && <div className="mb-4 rounded-3xl bg-warning-50 p-4 text-center text-2xl">“{item.quote}”</div>}
       <div className="grid grid-cols-2 gap-3">

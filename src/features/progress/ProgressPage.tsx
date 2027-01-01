@@ -150,7 +150,7 @@ export function ProgressPage() {
         <div className="mb-4"><InlineNotice>{copy.storageWarning}</InlineNotice></div>
       )}
 
-      <section aria-label="Progress summary" className="mb-6 grid grid-cols-2 gap-3">
+      <section aria-label={copy.progressSummary} className="mb-6 grid grid-cols-2 gap-3">
         <SummaryCard
           label={copy.progressStars}
           value={<><Emoji emoji="⭐" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />{totalStars}</>}
@@ -171,7 +171,7 @@ export function ProgressPage() {
               </div>
               <div
                 role="progressbar"
-                aria-label={`${chapter.title} accuracy`}
+                aria-label={copy.chapterAccuracyAria(chapter.title)}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={chapter.percent}

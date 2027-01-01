@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './Button'
+import { copy } from '../../copy/en'
 
 interface SheetProps {
   title: string
@@ -10,7 +11,7 @@ interface SheetProps {
   cancelLabel?: string
 }
 
-export function Sheet({ title, open, onClose, children, cancelLabel = 'Cancel' }: SheetProps) {
+export function Sheet({ title, open, onClose, children, cancelLabel = copy.cancel }: SheetProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return

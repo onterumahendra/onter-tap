@@ -106,13 +106,13 @@ export function HomePage() {
           <Button
             variant="ghost"
             aria-pressed={soundOn}
-            aria-label={soundOn ? 'Sound on' : 'Sound off'}
+            aria-label={soundOn ? copy.soundOn : copy.soundOff}
             onClick={() => setSound(!soundOn)}
           >
-            <Emoji emoji="🔊" label="Read aloud" decorative className="h-6 w-6" />
+            <Emoji emoji="🔊" label={copy.readAloud} decorative className="h-6 w-6" />
           </Button>
-          <Link className="min-h-14 min-w-14 rounded-2xl px-3 py-4 text-center font-bold" to="/progress" aria-label="Progress">
-            <Emoji emoji="📊" label="Progress" decorative className="h-6 w-6" />
+          <Link className="min-h-14 min-w-14 rounded-2xl px-3 py-4 text-center font-bold" to="/progress" aria-label={copy.progress}>
+            <Emoji emoji="📊" label={copy.progress} decorative className="h-6 w-6" />
           </Link>
         </div>
       </header>
@@ -128,7 +128,7 @@ export function HomePage() {
         <div className="mb-4">
           <InlineNotice>
             {discardMessage}
-            <button type="button" className="ml-2 min-h-14 underline" onClick={clearDiscardMessage}>Dismiss</button>
+            <button type="button" className="ml-2 min-h-14 underline" onClick={clearDiscardMessage}>{copy.dismiss}</button>
           </InlineNotice>
         </div>
       )}
@@ -154,7 +154,7 @@ export function HomePage() {
             <Emoji emoji={subject.emoji} label={subject.title} decorative className="mx-auto mb-2 h-12 w-12" />
             <span className="block text-xl">{subject.title}</span>
             <span className="mt-1 block text-sm font-normal text-neutral-600">
-              {getChapters(subject.id).length} chapters
+              {copy.chaptersCount(getChapters(subject.id).length)}
             </span>
           </Link>
         ))}

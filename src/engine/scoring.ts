@@ -1,4 +1,5 @@
 import type { Answer, SessionItem } from './types'
+import { copy } from '../copy/en'
 
 export type AttemptStatus = 'active' | 'correct' | 'wrong' | 'reveal'
 
@@ -16,7 +17,7 @@ export type AttemptAction =
   | { type: 'tap'; option: string }
 
 function answerFor(item: SessionItem): { answer: string; options: readonly string[] } {
-  if (item.type === 'trueFalse') return { answer: item.answer ? 'True' : 'False', options: item.options }
+  if (item.type === 'trueFalse') return { answer: item.answer ? copy.trueValue : copy.falseValue, options: item.options }
   if (item.type === 'mcq' || item.type === 'fillGap' || item.type === 'changeWord')
     return { answer: item.options[item.answerIndex] ?? '', options: item.options }
   if (item.type === 'picturePick')
