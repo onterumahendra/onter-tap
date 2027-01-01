@@ -9,6 +9,7 @@ test('refresh resumes the same question', async ({ page }) => {
   await page.getByRole('button', { name: '5', exact: true }).click()
   await page.getByRole('button', { name: /Start/i }).click()
   await expect(page).toHaveURL(/#\/play/)
+  await expect(page.locator('main h2')).toHaveCount(1)
   const prompt = await page.locator('main h2').textContent()
   await page.reload()
   await expect(page.locator('main h2')).toHaveText(prompt ?? '')

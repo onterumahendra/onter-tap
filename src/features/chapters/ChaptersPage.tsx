@@ -39,7 +39,7 @@ export function ChaptersPage() {
 
   return (
     <div className="pb-28">
-      <h1 className="mb-4 text-3xl font-bold text-indigo-700">{subject.title}</h1>
+      <h1 className="mb-4 text-3xl font-bold text-brand-700">{subject.title}</h1>
       <div className="mb-4 flex gap-2">
         <Button variant="secondary" onClick={() => setSelected(chapters.filter((chapter) => buildPool([chapter], { categories: 'mix', includeDrafts: import.meta.env.DEV }).length > 0).map((chapter) => slugFor(chapter.id)))}>
           {copy.selectAll}
@@ -68,7 +68,7 @@ export function ChaptersPage() {
                     {playable ? `${poolCount} questions` : copy.comingSoon}
                   </span>
                   {import.meta.env.DEV && chapter.status === 'draft' && (
-                    <span className="mt-1 inline-block rounded-full bg-amber-200 px-2 py-1 text-xs">{copy.draft}</span>
+                    <span className="mt-1 inline-block rounded-full bg-warning-200 px-2 py-1 text-xs">{copy.draft}</span>
                   )}
                 </span>
               </span>

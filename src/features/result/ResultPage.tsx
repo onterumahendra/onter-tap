@@ -20,15 +20,15 @@ function MistakeRow({ item }: { item: SessionItem }) {
   const details = questionDetails(item)
   const speech = useSpeech(item, copy.correctAnswerSpeech(details.prompt, details.answer))
   return (
-    <li className="flex min-w-0 items-center gap-2 border-b border-slate-200 py-1 text-xs sm:text-sm">
+    <li className="flex min-w-0 items-center gap-2 border-b border-neutral-200 py-1 text-xs sm:text-sm">
       <span className="min-w-0 flex-1 truncate">{details.prompt}</span>
-      <span className="min-w-0 max-w-[42%] truncate font-bold text-emerald-800">
+      <span className="min-w-0 max-w-[42%] truncate font-bold text-success-800">
         {copy.answerLabel(details.answer)}
       </span>
       {speech.supported && (
         <button
           type="button"
-          className="min-h-14 min-w-14 shrink-0 rounded-xl font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+          className="min-h-14 min-w-14 shrink-0 rounded-xl font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
           aria-label={copy.readAloud}
           onClick={speech.speak}
         >
@@ -124,11 +124,11 @@ export function ResultPage() {
 
   return (
     <div
-      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-slate-50 px-3 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
+      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-surface-50 px-3 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
       style={{ gridTemplateRows: 'auto auto minmax(0, 1fr) auto' }}
     >
       <header className="mx-auto flex min-h-12 w-full max-w-3xl items-center justify-between gap-2">
-        <h1 className="text-xl font-bold text-indigo-800 sm:text-2xl">{copy.resultTitle}</h1>
+        <h1 className="text-xl font-bold text-brand-800 sm:text-2xl">{copy.resultTitle}</h1>
         {summarySpeech.supported && (
           <Button variant="ghost" aria-label={copy.readAloud} onClick={summarySpeech.speak}>🔊</Button>
         )}
@@ -139,9 +139,9 @@ export function ResultPage() {
           {'⭐'.repeat(stars)}
         </p>
         <p className="text-sm font-bold sm:text-base">{copy.resultMessage(correct, scored.length)}</p>
-        <p className="font-bold text-amber-800">{copy.stars(stars)}</p>
+        <p className="font-bold text-warning-800">{copy.stars(stars)}</p>
         {(day?.ms ?? 0) >= 20 * 60 * 1000 && (
-          <p className="w-full text-xs font-bold text-emerald-800">{copy.breakNote}</p>
+          <p className="w-full text-xs font-bold text-success-800">{copy.breakNote}</p>
         )}
       </section>
 

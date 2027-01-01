@@ -152,14 +152,14 @@ export function SetupPage() {
 
   return (
     <div className="pb-32">
-      <h1 className="mb-4 text-3xl font-bold text-indigo-700">{subject.title}</h1>
+      <h1 className="mb-4 text-3xl font-bold text-brand-700">{subject.title}</h1>
       <div className="mb-6 flex flex-wrap gap-2">
         {chapters.map((chapter) => (
-          <span key={chapter.id} className="min-h-14 rounded-2xl border border-slate-300 bg-white px-3 py-4">
+          <span key={chapter.id} className="min-h-14 rounded-2xl border border-neutral-300 bg-white px-3 py-4">
             {chapter.title}
           </span>
         ))}
-        <Link className="min-h-14 rounded-2xl px-3 py-4 font-bold text-indigo-700" to={`/s/${subjectId}?c=${slugs.join(',')}`}>
+        <Link className="min-h-14 rounded-2xl px-3 py-4 font-bold text-brand-700" to={`/s/${subjectId}?c=${slugs.join(',')}`}>
           {copy.change}
         </Link>
       </div>

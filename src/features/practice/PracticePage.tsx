@@ -170,14 +170,14 @@ export function PracticePage() {
     <span
       key={entry.globalId}
       aria-hidden="true"
-      className={`h-3 w-3 rounded-full ${index === session.index ? 'bg-indigo-600' : index < session.index ? 'bg-emerald-500' : 'bg-slate-300'}`}
+      className={`h-3 w-3 rounded-full ${index === session.index ? 'bg-brand-600' : index < session.index ? 'bg-success-500' : 'bg-neutral-300'}`}
     />
   ))
   const progressMaximum = Math.max(1, session.items.length)
 
   return (
     <div
-      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-slate-50 px-4 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
+      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-surface-50 px-4 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
       style={{ gridTemplateRows: 'auto 1fr auto' }}
     >
       <header className="flex min-h-14 items-center justify-between gap-2">
@@ -205,7 +205,7 @@ export function PracticePage() {
       </main>
 
       <footer className="mx-auto flex min-h-20 w-full max-w-3xl items-center justify-between gap-3">
-        <div className="min-h-8 text-lg font-bold text-amber-800" aria-live="polite">
+        <div className="min-h-8 text-lg font-bold text-warning-800" aria-live="polite">
           {feedback === 'wrong' ? 'Try again 💛' : feedback === 'reveal' ? 'Here it is 👉' : feedback === 'correct' ? 'Correct!' : ''}
         </div>
         {item && answer && (

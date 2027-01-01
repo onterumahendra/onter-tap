@@ -24,14 +24,14 @@ export function ChangeWord({ item, locked, onFeedback }: Props) {
     <div>
       <h2 tabIndex={-1} className="mb-3 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">
         {item.sentence.split(item.target).map((part, index) => (
-          <span key={index}>{part}{index === 0 && <strong className="mx-1 underline decoration-indigo-600">{replaced ? state.answer : item.target}</strong>}</span>
+          <span key={index}>{part}{index === 0 && <strong className="mx-1 underline decoration-brand-600">{replaced ? state.answer : item.target}</strong>}</span>
         ))}
       </h2>
       <p className="mb-4 text-center text-lg">{item.instruction}</p>
       <div className="flex flex-wrap justify-center gap-3">
         {item.options.map((option) => (
           <button key={option} type="button" disabled={locked || state.wrongOptions.includes(option) || state.status === 'correct' || (state.status === 'reveal' && option !== state.answer)}
-            onClick={() => tap(option)} className="min-h-14 min-w-14 rounded-2xl border-2 border-slate-300 bg-white px-4 text-xl font-bold">
+            onClick={() => tap(option)} className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl font-bold">
             {option}{state.status === 'reveal' && option === state.answer ? ' 👉' : ''}
           </button>
         ))}

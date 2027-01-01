@@ -21,11 +21,11 @@ const items: SessionItem[] = [
 
 export function DevGallery() {
   return (
-    <div className="fixed inset-0 overflow-y-auto bg-slate-50 p-4">
+    <div className="fixed inset-0 overflow-y-auto bg-surface-50 p-4">
       <h1 className="mb-4 text-3xl font-bold">Question gallery</h1>
       <div className="grid gap-6 md:grid-cols-2">
         {items.map((item) => (
-          <section key={item.globalId} className="rounded-3xl border border-slate-300 bg-white p-4">
+          <section key={item.globalId} className="rounded-3xl border border-neutral-300 bg-white p-4">
             <p className="mb-2 text-sm font-bold">{item.type}</p>
             <QuestionRenderer item={item} locked={false} onFeedback={() => undefined} />
           </section>

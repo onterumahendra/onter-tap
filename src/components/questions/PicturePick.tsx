@@ -26,7 +26,7 @@ export function PicturePick({ item, locked, onFeedback }: Props) {
       <div className="grid grid-cols-2 gap-3">
         {item.options.map((option) => (
           <button key={option.label} type="button" disabled={locked || state.wrongOptions.includes(option.label) || state.status === 'correct' || (state.status === 'reveal' && option.label !== state.answer)}
-            onClick={() => tap(option.label)} className="min-h-28 rounded-2xl border-2 border-slate-300 bg-white px-3 text-xl font-bold touch-manipulation select-none">
+            onClick={() => tap(option.label)} className="min-h-28 rounded-2xl border-2 border-neutral-300 bg-white px-3 text-xl font-bold touch-manipulation select-none">
             <Emoji emoji={option.image} label={option.label} decorative className="mx-auto h-12 w-12" />
             <span>{option.label}</span>
           </button>

@@ -45,7 +45,7 @@ export function FlagSheet({ item, open, onClose, onSave }: FlagSheetProps) {
         <div className="space-y-3">
           {online ? (
             <a
-              className="inline-flex min-h-14 items-center rounded-2xl border-2 border-indigo-700 bg-indigo-600 px-4 py-3 font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+              className="inline-flex min-h-14 items-center rounded-2xl border-2 border-brand-700 bg-brand-600 px-4 py-3 font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
               href={url}
               target="_blank"
               rel="noopener noreferrer"

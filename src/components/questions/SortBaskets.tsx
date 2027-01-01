@@ -24,13 +24,13 @@ export function SortBaskets({ item, locked, onFeedback }: Props) {
       <h2 tabIndex={-1} className="mb-2 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">{item.prompt}</h2>
       {current && <p className="mb-3 text-center text-sm">Item {Math.min(state.index + 1, item.items.length)} of {item.items.length}</p>}
       {current && (
-        <div className="mb-4 rounded-3xl border-2 border-indigo-300 bg-indigo-50 p-5 text-center text-2xl font-bold">{current.text}</div>
+        <div className="mb-4 rounded-3xl border-2 border-brand-300 bg-brand-50 p-5 text-center text-2xl font-bold">{current.text}</div>
       )}
       <div className="grid grid-cols-2 gap-3">
         {item.baskets.map((basket) => (
           <button key={basket.id} type="button" disabled={locked || state.status === 'correct'}
             onClick={() => tap(basket.id)}
-            className={`min-h-20 rounded-3xl border-2 px-3 text-xl font-bold ${state.status === 'reveal' && basket.id === state.revealedBasket ? 'border-amber-500 bg-amber-100' : 'border-slate-300 bg-white'}`}>
+            className={`min-h-20 rounded-3xl border-2 px-3 text-xl font-bold ${state.status === 'reveal' && basket.id === state.revealedBasket ? 'border-warning-500 bg-warning-100' : 'border-neutral-300 bg-white'}`}>
             {basket.emoji} {basket.label}
           </button>
         ))}

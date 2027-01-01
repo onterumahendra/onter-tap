@@ -32,7 +32,7 @@ export function Mcq({ item, locked, onFeedback }: Props) {
                 ? option === item.options[item.answerIndex]
                 : undefined}
               data-testid={import.meta.env.VITE_E2E === '1' ? `option-${item.globalId}` : undefined}
-              className="min-h-14 min-w-14 rounded-2xl border-2 border-slate-300 bg-white px-4 text-xl overflow-wrap-anywhere touch-manipulation select-none">
+              className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl overflow-wrap-anywhere touch-manipulation select-none">
               {option}{state.status === 'correct' && option === state.answer ? ' ✓' : ''}{state.status === 'reveal' && option === state.answer ? ' 👉 Here it is' : ''}
             </button>
           )

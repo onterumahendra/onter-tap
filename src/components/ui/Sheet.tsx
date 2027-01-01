@@ -39,7 +39,7 @@ export function Sheet({ title, open, onClose, children, cancelLabel = 'Cancel' }
   if (!open) return null
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()

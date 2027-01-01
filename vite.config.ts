@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
+import { appPalette } from './src/theme/palette.ts'
 
 const packageJson = JSON.parse(
   readFileSync(
@@ -22,6 +23,14 @@ export default defineConfig({
     sourcemap: false,
   },
   plugins: [
+    {
+      name: 'onter-tap-theme-tokens',
+      transformIndexHtml(html) {
+        return html
+          .replaceAll('__APP_SURFACE_COLOR__', appPalette.surface)
+          .replaceAll('__APP_MODERN_COLOR__', appPalette.modernOklch)
+      },
+    },
     react(),
     tailwindcss(),
     VitePWA({
@@ -39,8 +48,8 @@ export default defineConfig({
         orientation: 'any',
         start_url: './',
         scope: './',
-        theme_color: '#f8fafc',
-        background_color: '#f8fafc',
+        theme_color: appPalette.surface,
+        background_color: appPalette.surface,
         icons: [
           { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png' },

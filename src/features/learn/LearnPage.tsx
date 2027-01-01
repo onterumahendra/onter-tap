@@ -105,7 +105,7 @@ export function LearnPage() {
   const summary = deckSummary(deck)
   return (
     <div
-      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-slate-50 px-3 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
+      className="fixed inset-0 z-10 grid h-dvh overflow-hidden bg-surface-50 px-3 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
       style={{ gridTemplateRows: 'auto minmax(0, 1fr) auto' }}
     >
       <header className="mx-auto flex min-h-14 w-full max-w-3xl items-center justify-between gap-3">
@@ -123,7 +123,7 @@ export function LearnPage() {
       <main className="mx-auto flex min-h-0 w-full max-w-3xl items-center justify-center overflow-hidden py-1">
         {deck.finished ? (
           <section className="flex w-full flex-col items-center gap-4 text-center" aria-live="polite">
-            <h1 className="text-2xl font-bold text-indigo-800 sm:text-4xl">
+            <h1 className="text-2xl font-bold text-brand-800 sm:text-4xl">
               {copy.learnSummary(summary.knew, summary.total)}
             </h1>
             <Button className="w-full max-w-md" onClick={practiseThese}>
@@ -139,7 +139,7 @@ export function LearnPage() {
               type="button"
               aria-label={copy.tapToFlip}
               onClick={flip}
-              className="relative h-full w-full overflow-hidden rounded-3xl border-4 border-indigo-200 bg-white p-4 text-center shadow-lg touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+              className="relative h-full w-full overflow-hidden rounded-3xl border-4 border-brand-200 bg-white p-4 text-center shadow-lg touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
             >
               <span className={`absolute inset-0 transform-3d transition-transform duration-500 ${deck.flipped ? 'rotate-y-180' : ''} motion-reduce:transform-none motion-reduce:transition-none`}>
                 <span className={`absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300 motion-reduce:duration-150 motion-reduce:rotate-y-0 ${deck.flipped ? 'opacity-0 motion-reduce:opacity-0' : 'opacity-100 motion-reduce:opacity-100'} backface-hidden`}>
@@ -147,12 +147,12 @@ export function LearnPage() {
                     <Emoji emoji={current.image} label={current.front} decorative className="max-h-24 max-w-full object-contain" />
                   )}
                   <span className="break-words text-2xl font-bold sm:text-4xl">{current.front}</span>
-                  <span className="text-sm font-bold text-indigo-700">{copy.tapToFlip}</span>
+                  <span className="text-sm font-bold text-brand-700">{copy.tapToFlip}</span>
                 </span>
                 <span className={`absolute inset-0 flex items-center justify-center break-words p-4 text-2xl font-bold text-wrap-balance transition-opacity duration-300 motion-reduce:duration-150 sm:text-4xl motion-reduce:rotate-y-0 ${deck.flipped ? 'rotate-y-180 opacity-100 motion-reduce:opacity-100' : 'rotate-y-180 opacity-0 motion-reduce:opacity-0'} backface-hidden`}>
                   <span className="flex flex-col items-center gap-3">
                     <span>{current.back}</span>
-                    <span className="text-sm font-bold text-indigo-700">{copy.tapToFlip}</span>
+                    <span className="text-sm font-bold text-brand-700">{copy.tapToFlip}</span>
                   </span>
                 </span>
               </span>

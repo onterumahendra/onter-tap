@@ -54,7 +54,7 @@ function DeferredRoute({ children }: { children: ReactNode }) {
 
 function AppLayout() {
   return (
-    <div className="safe-area-padded min-h-dvh bg-slate-50 text-slate-900">
+    <div className="safe-area-padded min-h-dvh bg-surface-50 text-ink">
       <main className="mx-auto min-h-dvh w-full max-w-3xl px-4 py-8">
         <UpdateBanner />
         <Outlet />

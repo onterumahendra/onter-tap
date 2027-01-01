@@ -28,11 +28,11 @@ export function WhoSaid({ item, locked, onFeedback }: Props) {
       <h2 tabIndex={-1} className="mb-3 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">
         {listeners ? 'Said to whom?' : item.quote}
       </h2>
-      {!listeners && <div className="mb-4 rounded-3xl bg-amber-50 p-4 text-center text-2xl">“{item.quote}”</div>}
+      {!listeners && <div className="mb-4 rounded-3xl bg-warning-50 p-4 text-center text-2xl">“{item.quote}”</div>}
       <div className="grid grid-cols-2 gap-3">
         {available.map((speaker) => (
           <button key={speaker.name} type="button" disabled={locked || state.status === 'correct'}
-            onClick={() => tap(speaker.name)} className="min-h-28 rounded-2xl border-2 border-slate-300 bg-white px-3 text-xl font-bold">
+            onClick={() => tap(speaker.name)} className="min-h-28 rounded-2xl border-2 border-neutral-300 bg-white px-3 text-xl font-bold">
             <Emoji emoji={speaker.image} label={speaker.name} decorative className="mx-auto h-12 w-12" />
             {speaker.name}
           </button>

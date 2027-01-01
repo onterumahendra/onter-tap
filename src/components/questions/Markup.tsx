@@ -4,7 +4,7 @@ export function Markup({ text }: { text: string }) {
     <>
       {parts.map((part, index) =>
         part.startsWith('*') && part.endsWith('*') ? (
-          <strong key={`${part}-${index}`} className="text-indigo-700">
+          <strong key={`${part}-${index}`} className="text-brand-700">
             {part.slice(1, -1)}
           </strong>
         ) : (

@@ -20,7 +20,7 @@ export function UpdateBanner() {
     <aside
       role="status"
       aria-live="polite"
-      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-300 bg-indigo-50 p-3"
+      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand-300 bg-brand-50 p-3"
     >
       <p className="font-bold">{copy.updateReady}</p>
       <div className="flex flex-wrap gap-2">

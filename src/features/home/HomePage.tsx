@@ -98,7 +98,7 @@ export function HomePage() {
     <div className="mx-auto max-w-3xl px-4 pb-10 pt-4">
       <header className="mb-6 flex items-center justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-bold text-indigo-700">{copy.appName}</h1>
+          <h1 className="text-3xl font-bold text-brand-700">{copy.appName}</h1>
           <p className="text-sm">{copy.tagline}</p>
         </div>
         <div className="flex items-center">
@@ -132,7 +132,7 @@ export function HomePage() {
         <button
           type="button"
           onClick={continueSession}
-          className="mb-6 min-h-14 w-full rounded-3xl border-2 border-indigo-300 bg-indigo-50 px-4 py-3 text-left font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+          className="mb-6 min-h-14 w-full rounded-3xl border-2 border-brand-300 bg-brand-50 px-4 py-3 text-left font-bold touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
         >
           ▶ {copy.continueLabel}: {validContinue.chapters.map((chapter) => chapter.title).join(', ')} · {lastSetup.mode === 'learn' ? copy.learn : lastSetup.categoryMode === 'mix' ? copy.mix : copy.choose} · {lastSetup.count === 'all' ? copy.all : lastSetup.count}
         </button>
@@ -143,11 +143,11 @@ export function HomePage() {
           <Link
             key={subject.id}
             to={`/s/${subject.id}`}
-            className="min-h-32 rounded-3xl border-2 border-slate-200 bg-white p-5 text-center font-bold shadow-sm touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+            className="min-h-32 rounded-3xl border-2 border-neutral-200 bg-white p-5 text-center font-bold shadow-sm touch-manipulation select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
           >
             <Emoji emoji={subject.emoji} label={subject.title} decorative className="mx-auto mb-2 h-12 w-12" />
             <span className="block text-xl">{subject.title}</span>
-            <span className="mt-1 block text-sm font-normal text-slate-600">
+            <span className="mt-1 block text-sm font-normal text-neutral-600">
               {getChapters(subject.id).length} chapters
             </span>
           </Link>

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="__APP_SURFACE_COLOR__" />
     <!-- EC-W05: allow standalone display on iOS. -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -23,7 +23,7 @@
     <noscript>Please enable JavaScript to use Onter Tap.</noscript>
     <script>
       // EC-W04: Tailwind v4 requires modern CSS colour support.
-      if (!window.CSS || !CSS.supports('color', 'oklch(0.5 0.1 200)')) {
+      if (!window.CSS || !CSS.supports('color', '__APP_MODERN_COLOR__')) {
         const root = document.getElementById('root')
         const message = document.createElement('p')
         message.textContent = 'Please update your browser to use Onter Tap.'

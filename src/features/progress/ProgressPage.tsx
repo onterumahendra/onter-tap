@@ -137,7 +137,7 @@ export function ProgressPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-10 pt-4">
       <header className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-indigo-700">{copy.progress}</h1>
+        <h1 className="text-3xl font-bold text-brand-700">{copy.progress}</h1>
         {progressSpeech.supported && (
           <Button variant="ghost" aria-label={copy.readAloud} onClick={progressSpeech.speak}>🔊</Button>
         )}
@@ -157,7 +157,7 @@ export function ProgressPage() {
         <h2 className="mb-3 text-xl font-bold">{copy.chapterAccuracy}</h2>
         <div className="space-y-3">
           {chaptersStats.map((chapter) => (
-            <div key={chapter.id} className="rounded-2xl border border-slate-200 bg-white p-3">
+            <div key={chapter.id} className="rounded-2xl border border-neutral-200 bg-white p-3">
               <div className="mb-1 flex justify-between gap-2 text-sm font-bold">
                 <span>{chapter.title}</span>
                 <span>{copy.accuracy(chapter.percent)}</span>
@@ -168,11 +168,11 @@ export function ProgressPage() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={chapter.percent}
-                className="h-3 overflow-hidden rounded-full bg-slate-200"
+                className="h-3 overflow-hidden rounded-full bg-neutral-200"
               >
-                <div className="h-full bg-emerald-600" style={{ width: `${chapter.percent}%` }} />
+                <div className="h-full bg-success-600" style={{ width: `${chapter.percent}%` }} />
               </div>
-              <p className="mt-1 text-xs text-slate-700">{copy.questionsSeen(chapter.seen)}</p>
+              <p className="mt-1 text-xs text-neutral-700">{copy.questionsSeen(chapter.seen)}</p>
             </div>
           ))}
         </div>
@@ -185,9 +185,9 @@ export function ProgressPage() {
         ) : (
           <ol className="space-y-2">
             {needy.map((entry) => (
-              <li key={entry.globalId} className="rounded-2xl border border-slate-200 bg-white p-3">
+              <li key={entry.globalId} className="rounded-2xl border border-neutral-200 bg-white p-3">
                 <p className="font-bold">{questionDetails(entry.item).prompt}</p>
-                <p className="text-sm text-slate-700">{entry.chapterName}</p>
+                <p className="text-sm text-neutral-700">{entry.chapterName}</p>
               </li>
             ))}
           </ol>
@@ -212,14 +212,14 @@ export function ProgressPage() {
                 contentHash,
               }
               return (
-                <li key={globalId} className="rounded-2xl border border-slate-200 bg-white p-3">
+                <li key={globalId} className="rounded-2xl border border-neutral-200 bg-white p-3">
                   <p className="font-bold">{details.prompt}</p>
-                  <p className="text-sm text-slate-700">{known.chapterName} · {flag.reason}</p>
+                  <p className="text-sm text-neutral-700">{known.chapterName} · {flag.reason}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Button variant="secondary" onClick={() => unflag(globalId)}>{copy.unflag}</Button>
                     {online ? (
                       <a
-                        className="inline-flex min-h-14 items-center rounded-2xl border-2 border-indigo-700 bg-indigo-600 px-4 py-3 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300"
+                        className="inline-flex min-h-14 items-center rounded-2xl border-2 border-brand-700 bg-brand-600 px-4 py-3 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
                         href={buildIssueUrl(issue, flag.reason)}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -273,8 +273,8 @@ export function ProgressPage() {
 
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3">
-      <p className="text-sm text-slate-700">{label}</p>
+    <div className="rounded-2xl border border-neutral-200 bg-white p-3">
+      <p className="text-sm text-neutral-700">{label}</p>
       <p className="text-xl font-bold">{value}</p>
     </div>
   )

@@ -26,13 +26,13 @@ export function FillGap({ item, locked, onFeedback }: Props) {
     <div>
       <h2 tabIndex={-1} className="mb-5 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">
         {item.sentence.split('___').map((part, index) => (
-          <span key={index}>{part}{index === 0 && <span className="mx-1 inline-block min-w-24 rounded-xl border-b-4 border-indigo-600 text-indigo-700">{gap}</span>}</span>
+          <span key={index}>{part}{index === 0 && <span className="mx-1 inline-block min-w-24 rounded-xl border-b-4 border-brand-600 text-brand-700">{gap}</span>}</span>
         ))}
       </h2>
       <div className="flex flex-wrap justify-center gap-3">
         {item.options.map((option) => (
           <button key={option} type="button" disabled={locked || state.wrongOptions.includes(option) || state.status === 'correct' || (state.status === 'reveal' && option !== state.answer)}
-            onClick={() => tap(option)} className="min-h-14 min-w-14 rounded-2xl border-2 border-slate-300 bg-white px-4 text-xl font-bold">
+            onClick={() => tap(option)} className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl font-bold">
             {option}{state.status === 'reveal' && option === state.answer ? ' 👉' : ''}
           </button>
         ))}
