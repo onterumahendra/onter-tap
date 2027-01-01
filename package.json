@@ -19,7 +19,7 @@
     "test:watch": "vitest",
     "content:check": "tsx scripts/check-content.ts",
     "budget:check": "tsx scripts/check-budget.ts",
-    "test:e2e": "echo TODO Phase 7"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/andika": "latest",
@@ -31,6 +31,8 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "latest",
     "@testing-library/jest-dom": "latest",
     "@testing-library/react": "latest",

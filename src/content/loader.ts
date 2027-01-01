@@ -1,4 +1,5 @@
 import subjectsData from './subjects.json'
+import e2eChapterData from '../../tests/fixtures/content/e2e.json'
 import {
   ChapterSchema,
   SubjectSchema,
@@ -37,6 +38,18 @@ export function validateChapterLocation(
 
 function readChapters(): Chapter[] {
   const chapters: Chapter[] = []
+  if (import.meta.env.VITE_E2E === '1') {
+    const parsed = ChapterSchema.safeParse(e2eChapterData)
+    if (parsed.success) {
+      chapters.push(parsed.data)
+    } else {
+      throw new Error(
+        `Invalid E2E chapter:\n${parsed.error.issues
+          .map((issue) => `- ${issue.path.join('.') || 'chapter'}: ${issue.message}`)
+          .join('\n')}`,
+      )
+    }
+  }
   for (const [modulePath, moduleValue] of Object.entries(chapterModules)) {
     const raw =
       typeof moduleValue === 'object' &&

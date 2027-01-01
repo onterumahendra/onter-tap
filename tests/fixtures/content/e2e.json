@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "computers/e2e-practice",
+  "subject": "computers",
+  "title": "E2E Practice",
+  "emoji": "💻",
+  "order": 1,
+  "status": "approved",
+  "source": "Test fixture",
+  "flashcards": [
+    { "id": "e2e-card-one", "front": "One", "back": "1" },
+    { "id": "e2e-card-two", "front": "Two", "back": "2" },
+    { "id": "e2e-card-three", "front": "Three", "back": "3" },
+    { "id": "e2e-card-four", "front": "Four", "back": "4" },
+    { "id": "e2e-card-five", "front": "Five", "back": "5" }
+  ],
+  "questions": [
+    {
+      "id": "e2e-mcq-one",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Which is a computer?",
+      "options": ["Laptop", "Banana", "Flower"],
+      "answer": "Laptop"
+    },
+    {
+      "id": "e2e-mcq-two",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Which is used to point?",
+      "options": ["Mouse", "Book", "Cup"],
+      "answer": "Mouse"
+    },
+    {
+      "id": "e2e-tf-one",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A keyboard has letters.",
+      "answer": true
+    },
+    {
+      "id": "e2e-mcq-three",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Which stores files?",
+      "options": ["Computer", "Pencil", "Chair"],
+      "answer": "Computer"
+    },
+    {
+      "id": "e2e-tf-two",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A mouse is a fruit.",
+      "answer": false
+    }
+  ]
+}

@@ -28,6 +28,10 @@ export function Mcq({ item, locked, onFeedback }: Props) {
           const disabled = locked || state.wrongOptions.includes(option) || state.status === 'correct' || (state.status === 'reveal' && option !== state.answer)
           return (
             <button key={option} type="button" disabled={disabled} onClick={() => tap(option)}
+              data-correct={import.meta.env.VITE_E2E === '1'
+                ? option === item.options[item.answerIndex]
+                : undefined}
+              data-testid={import.meta.env.VITE_E2E === '1' ? `option-${item.globalId}` : undefined}
               className="min-h-14 min-w-14 rounded-2xl border-2 border-slate-300 bg-white px-4 text-xl overflow-wrap-anywhere touch-manipulation select-none">
               {option}{state.status === 'correct' && option === state.answer ? ' ✓' : ''}{state.status === 'reveal' && option === state.answer ? ' 👉 Here it is' : ''}
             </button>

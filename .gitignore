@@ -6,5 +6,7 @@ coverage
 .DS_Store
 Thumbs.db
 docs
+playwright-report/
+test-results/
 public/openmoji/
 

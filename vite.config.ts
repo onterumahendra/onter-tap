@@ -67,6 +67,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['@testing-library/jest-dom/vitest', './src/test/setup.ts'],
+    exclude: ['tests/e2e/**', 'playwright-report/**', 'node_modules/**', 'dist/**'],
     pool: 'vmThreads',
     maxWorkers: 2,
     coverage: {

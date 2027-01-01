@@ -17,6 +17,10 @@ npm run dev
 Vite prints the local development URL in the terminal. The app uses hash
 routes, so pages work when hosted from a GitHub Pages project site.
 
+## Live app
+
+https://onterumahendra.github.io/onter-tap/
+
 ## GitHub Pages
 
 In the repository, open **Settings → Pages → Build and deployment → Source**

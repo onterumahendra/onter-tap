@@ -97,7 +97,7 @@ export function createAppRouter() {
         { path: '/result', element: <DeferredRoute><ResultGuard /></DeferredRoute> },
         { path: '/progress', element: <DeferredRoute><ProgressPage /></DeferredRoute> },
         { path: '/about', element: <DeferredRoute><AboutPage /></DeferredRoute> },
-        ...(import.meta.env.DEV
+        ...(import.meta.env.DEV || import.meta.env.VITE_E2E === '1'
           ? [{ path: '/dev/gallery', element: <DevGallery /> }]
           : []),
         { path: '*', element: <NotFoundPage /> },
