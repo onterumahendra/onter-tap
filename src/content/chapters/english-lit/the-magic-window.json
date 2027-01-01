@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "id": "english-lit/the-magic-window",
+  "subject": "english-lit",
+  "title": "The Magic Window",
+  "emoji": "📖",
+  "order": 2,
+  "status": "approved",
+  "source": "Inspired by Bishop's Class 1 English Literature Worksheet, The Magic Window",
+  "wordBank": {
+    "opposites": [
+      {
+        "word": "happy",
+        "opposite": "sad"
+      },
+      {
+        "word": "ill",
+        "opposite": "healthy"
+      },
+      {
+        "word": "big",
+        "opposite": "small"
+      },
+      {
+        "word": "funny",
+        "opposite": "serious"
+      }
+    ],
+    "meanings": [
+      {
+        "word": "strange",
+        "meaning": "unusual or funny"
+      },
+      {
+        "word": "penguin",
+        "meaning": "bird cannot fly"
+      },
+      {
+        "word": "burst",
+        "meaning": "to break suddenly"
+      },
+      {
+        "word": "tumbled",
+        "meaning": "fell down"
+      },
+      {
+        "word": "costumes",
+        "meaning": "show clothes"
+      },
+      {
+        "word": "cheer",
+        "meaning": "make happy"
+      },
+      {
+        "word": "mask",
+        "meaning": "face covering"
+      }
+    ]
+  },
+  "flashcards": [
+    {
+      "id": "mw-card-penguin",
+      "front": "*penguin*",
+      "back": "a bird that cannot fly",
+      "image": "🐧"
+    },
+    {
+      "id": "mw-card-burst",
+      "front": "*burst*",
+      "back": "to break suddenly"
+    },
+    {
+      "id": "mw-card-tumbled",
+      "front": "*tumbled*",
+      "back": "fell down"
+    },
+    {
+      "id": "mw-card-costumes",
+      "front": "*costumes*",
+      "back": "special clothes for a show"
+    },
+    {
+      "id": "mw-card-mask",
+      "front": "*mask*",
+      "back": "something worn on your face"
+    }
+  ],
+  "questions": [
+    {
+      "id": "mw-fg-ill",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Romit was very ___.",
+      "options": [
+        "ill",
+        "happy",
+        "small"
+      ],
+      "answer": "ill",
+      "concepts": [
+        "word:ill"
+      ]
+    },
+    {
+      "id": "mw-fg-sad",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Romit felt ___ and bored.",
+      "options": [
+        "sad",
+        "funny",
+        "healthy"
+      ],
+      "answer": "sad",
+      "concepts": [
+        "word:happy"
+      ]
+    },
+    {
+      "id": "mw-fg-laughing",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Romit burst out ___.",
+      "options": [
+        "laughing",
+        "sleeping",
+        "crying"
+      ],
+      "answer": "laughing",
+      "concepts": [
+        "story-romit"
+      ]
+    },
+    {
+      "id": "mw-fg-friend",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "Akram was Romit's ___.",
+      "options": [
+        "friend",
+        "teacher",
+        "doctor"
+      ],
+      "answer": "friend",
+      "concepts": [
+        "story-akram"
+      ]
+    },
+    {
+      "id": "mw-fg-banana",
+      "type": "fillGap",
+      "category": "fillBlanks",
+      "sentence": "The penguin ate a ___.",
+      "options": [
+        "banana",
+        "drum",
+        "balloon"
+      ],
+      "answer": "banana",
+      "concepts": [
+        "story-penguin"
+      ]
+    },
+    {
+      "id": "mw-tf-ill",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Romit was very ill.",
+      "answer": true,
+      "concepts": [
+        "story-romit"
+      ]
+    },
+    {
+      "id": "mw-tf-sad",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Romit felt sad and bored.",
+      "answer": true,
+      "concepts": [
+        "story-romit"
+      ]
+    },
+    {
+      "id": "mw-tf-penguin",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "A penguin ate a banana.",
+      "answer": true,
+      "concepts": [
+        "story-penguin"
+      ]
+    },
+    {
+      "id": "mw-tf-elephant",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "An elephant rode a bike.",
+      "answer": true,
+      "concepts": [
+        "story-elephant"
+      ]
+    },
+    {
+      "id": "mw-tf-akram",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Akram used costumes to cheer Romit.",
+      "answer": true,
+      "concepts": [
+        "story-akram"
+      ]
+    },
+    {
+      "id": "mw-tf-funny",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Funny means serious.",
+      "answer": false,
+      "explain": "Funny means not serious.",
+      "concepts": [
+        "word:funny"
+      ]
+    },
+    {
+      "id": "mw-tf-school",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "Romit stayed in bed after he got better.",
+      "answer": false,
+      "explain": "Romit went back to school.",
+      "concepts": [
+        "story-romit"
+      ]
+    },
+    {
+      "id": "mw-tf-dog",
+      "type": "trueFalse",
+      "category": "trueFalse",
+      "prompt": "The dog wore glasses.",
+      "answer": true,
+      "concepts": [
+        "story-dog"
+      ]
+    },
+    {
+      "id": "mw-mcq-penguin",
+      "type": "mcq",
+      "category": "oneWord",
+      "prompt": "Which bird cannot fly?",
+      "options": [
+        "penguin",
+        "sparrow",
+        "crow"
+      ],
+      "answer": "penguin",
+      "concepts": [
+        "word:penguin"
+      ]
+    },
+    {
+      "id": "mw-mcq-elephant",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Who rode a bike?",
+      "options": [
+        "elephant",
+        "cat",
+        "dog"
+      ],
+      "answer": "elephant",
+      "concepts": [
+        "story-elephant"
+      ]
+    },
+    {
+      "id": "mw-mcq-monkey",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Who blew a big balloon?",
+      "options": [
+        "monkey",
+        "penguin",
+        "elephant"
+      ],
+      "answer": "monkey",
+      "concepts": [
+        "story-monkey"
+      ]
+    },
+    {
+      "id": "mw-mcq-akram",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "Who hid the costumes?",
+      "options": [
+        "Akram",
+        "Romit",
+        "Saurabh"
+      ],
+      "answer": "Akram",
+      "concepts": [
+        "story-akram"
+      ]
+    },
+    {
+      "id": "mw-mcq-cheer",
+      "type": "mcq",
+      "category": "chooseAnswer",
+      "prompt": "How can we cheer a sick friend?",
+      "options": [
+        "make a card",
+        "ignore them",
+        "shout at them"
+      ],
+      "answer": "make a card",
+      "concepts": [
+        "good-bad"
+      ]
+    },
+    {
+      "id": "mw-cw-happy",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "Romit felt happy.",
+      "target": "happy",
+      "instruction": "Change to the opposite",
+      "options": [
+        "sad",
+        "kind",
+        "tired"
+      ],
+      "answer": "sad",
+      "concepts": [
+        "word:happy"
+      ]
+    },
+    {
+      "id": "mw-cw-ill",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "Romit was ill.",
+      "target": "ill",
+      "instruction": "Change to the opposite",
+      "options": [
+        "healthy",
+        "sad",
+        "small"
+      ],
+      "answer": "healthy",
+      "concepts": [
+        "word:ill"
+      ]
+    },
+    {
+      "id": "mw-cw-big",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "Romit saw a big balloon.",
+      "target": "big",
+      "instruction": "Change to the opposite",
+      "options": [
+        "small",
+        "round",
+        "blue"
+      ],
+      "answer": "small",
+      "concepts": [
+        "word:big"
+      ]
+    },
+    {
+      "id": "mw-cw-funny",
+      "type": "changeWord",
+      "category": "changeWord",
+      "sentence": "The animals did funny things.",
+      "target": "funny",
+      "instruction": "Change to the opposite",
+      "options": [
+        "serious",
+        "strange",
+        "kind"
+      ],
+      "answer": "serious",
+      "concepts": [
+        "word:funny"
+      ]
+    },
+    {
+      "id": "mw-pic-penguin",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which animal ate a banana?",
+      "options": [
+        {
+          "label": "Penguin",
+          "image": "🐧"
+        },
+        {
+          "label": "Elephant",
+          "image": "🐘"
+        },
+        {
+          "label": "Cat",
+          "image": "🐱"
+        }
+      ],
+      "answer": "Penguin",
+      "concepts": [
+        "story-penguin"
+      ]
+    },
+    {
+      "id": "mw-pic-elephant",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which animal rode a bike?",
+      "options": [
+        {
+          "label": "Elephant",
+          "image": "🐘"
+        },
+        {
+          "label": "Monkey",
+          "image": "🐒"
+        },
+        {
+          "label": "Dog",
+          "image": "🐕"
+        }
+      ],
+      "answer": "Elephant",
+      "concepts": [
+        "story-elephant"
+      ]
+    },
+    {
+      "id": "mw-pic-dog",
+      "type": "picturePick",
+      "category": "pickPicture",
+      "prompt": "Which animal wore glasses?",
+      "options": [
+        {
+          "label": "Dog",
+          "image": "🐕"
+        },
+        {
+          "label": "Cat",
+          "image": "🐱"
+        },
+        {
+          "label": "Penguin",
+          "image": "🐧"
+        }
+      ],
+      "answer": "Dog",
+      "concepts": [
+        "story-dog"
+      ]
+    },
+    {
+      "id": "mw-sort-cheer",
+      "type": "sortBaskets",
+      "category": "goodOrBad",
+      "prompt": "Kind or unkind?",
+      "baskets": [
+        {
+          "id": "kind",
+          "label": "Kind",
+          "emoji": "😊"
+        },
+        {
+          "id": "unkind",
+          "label": "Unkind",
+          "emoji": "😟"
+        }
+      ],
+      "items": [
+        {
+          "text": "Make a get well card",
+          "basket": "kind"
+        },
+        {
+          "text": "Visit a sick friend",
+          "basket": "kind"
+        },
+        {
+          "text": "Call and talk",
+          "basket": "kind"
+        },
+        {
+          "text": "Ignore a sick friend",
+          "basket": "unkind"
+        },
+        {
+          "text": "Make fun of a friend",
+          "basket": "unkind"
+        }
+      ],
+      "concepts": [
+        "good-bad"
+      ]
+    }
+  ]
+}
