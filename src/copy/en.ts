@@ -35,7 +35,7 @@ export const copy = {
   notFound: 'Page not found',
   notFoundBody: 'This page does not exist.',
   appPurpose: 'Tap, learn and practise school worksheet content.',
-  affiliation: 'Not affiliated with The Bishop’s School.',
+  affiliation: 'Not affiliated with any School.',
   creditsTitle: 'Credits',
   credits:
     'OpenMoji (CC BY-SA 4.0), Andika (SIL Open Font License), MIT code and CC BY-SA 4.0 content.',

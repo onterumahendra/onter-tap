@@ -15,6 +15,7 @@ describe('ChaptersPage', () => {
         </Routes>
       </MemoryRouter>,
     )
+    expect(screen.getByRole('link', { name: 'Home' })).toBeTruthy()
     const next = screen.getByRole('button', { name: /Next/ })
     expect(next.hasAttribute('disabled')).toBe(true)
     await user.click(screen.getByRole('button', { name: 'Select all' }))

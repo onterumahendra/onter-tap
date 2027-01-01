@@ -18,6 +18,7 @@ import { useSpeech } from '../../hooks/useSpeech'
 import { useProgressStore } from '../../store/progress'
 import { safeStorageStatus } from '../../store/safeStorage'
 import { Emoji } from '../../components/ui/Emoji'
+import { HomeLink } from '../../components/ui/HomeLink'
 
 interface ProgressEntry {
   globalId: string
@@ -140,6 +141,7 @@ export function ProgressPage() {
     <div className="mx-auto max-w-3xl px-4 pb-10 pt-4">
       <header className="mb-4 flex items-center justify-between gap-3">
         <h1 className="text-3xl font-bold text-brand-700">{copy.progress}</h1>
+        <HomeLink />
         {progressSpeech.supported && (
           <Button variant="ghost" aria-label={copy.readAloud} onClick={progressSpeech.speak}>
             <Emoji emoji="🔊" label="" decorative className="h-6 w-6" />

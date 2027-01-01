@@ -47,6 +47,7 @@ describe('ProgressPage', () => {
     const user = userEvent.setup()
     render(<MemoryRouter><ProgressPage /></MemoryRouter>)
 
+    expect(screen.getByRole('link', { name: 'Home' })).toBeTruthy()
     expect(screen.getByText('2 days')).toBeTruthy()
     expect(screen.queryByText('unknown')).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Reset progress' }))

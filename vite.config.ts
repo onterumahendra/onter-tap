@@ -43,7 +43,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         navigateFallback: 'index.html',
       },
-      includeAssets: ['favicon.png'],
+      includeAssets: ['onter-tap-favicon.png'],
       manifest: {
         name: 'Onter Tap',
         short_name: 'Onter Tap',
@@ -55,10 +55,18 @@ export default defineConfig({
         theme_color: appPalette.surface,
         background_color: appPalette.surface,
         icons: [
-          { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           {
-            src: './icons/maskable-512.png',
+            src: './icons/onter-tap-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: './icons/onter-tap-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+          {
+            src: './icons/onter-tap-maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',

@@ -7,7 +7,7 @@ import { appPalette } from '../src/theme/palette'
 const publicDirectory = fileURLToPath(new URL('../public/', import.meta.url))
 const outputDirectory = join(publicDirectory, 'icons')
 const logoPath = fileURLToPath(
-  new URL('./assets/blue-touch-ripple-logo.png', import.meta.url),
+  new URL('./assets/onter-tap-logo.png', import.meta.url),
 )
 const sourceLogo = await sharp(logoPath)
   .ensureAlpha()
@@ -39,11 +39,11 @@ const logoBuffer = await sharp(sourceLogo.data, {
 await mkdir(outputDirectory, { recursive: true })
 
 for (const [fileName, size, logoScale] of [
-  ['favicon.png', 64, 0.82],
-  ['icon-192.png', 192, 0.82],
-  ['icon-512.png', 512, 0.82],
-  ['maskable-512.png', 512, 0.72],
-  ['apple-touch-icon-180.png', 180, 0.82],
+  ['onter-tap-favicon.png', 64, 0.82],
+  ['onter-tap-192.png', 192, 0.82],
+  ['onter-tap-512.png', 512, 0.82],
+  ['onter-tap-maskable-512.png', 512, 0.72],
+  ['onter-tap-apple-touch-icon-180.png', 180, 0.82],
 ] as const) {
   const logoSize = Math.round(size * logoScale)
   const logo = await sharp(logoBuffer)
@@ -63,7 +63,7 @@ for (const [fileName, size, logoScale] of [
     .png()
     .toFile(
       join(
-        fileName === 'favicon.png' ? publicDirectory : outputDirectory,
+        fileName === 'onter-tap-favicon.png' ? publicDirectory : outputDirectory,
         fileName,
       ),
     )

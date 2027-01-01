@@ -17,6 +17,7 @@ import { InlineNotice } from '../../components/ui/InlineNotice'
 import { StickyActionBar } from '../../components/ui/StickyActionBar'
 import { ToggleChip } from '../../components/ui/ToggleChip'
 import { Emoji } from '../../components/ui/Emoji'
+import { HomeLink } from '../../components/ui/HomeLink'
 
 const categoryLabels: Record<Category, string> = {
   trueFalse: copy.categoryLabels.trueFalse,
@@ -153,14 +154,17 @@ export function SetupPage() {
 
   return (
     <div className="pb-32">
-      <h1 className="mb-4 text-3xl font-bold text-brand-700">{subject.title}</h1>
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold text-brand-700">{subject.title}</h1>
+        <HomeLink />
+      </header>
       <div className="mb-6 flex flex-wrap gap-2">
         {chapters.map((chapter) => (
           <span key={chapter.id} className="min-h-14 rounded-2xl border border-neutral-300 bg-white px-3 py-4">
             {chapter.title}
           </span>
         ))}
-        <Link className="min-h-14 rounded-2xl px-3 py-4 font-bold text-brand-700" to={`/s/${subjectId}?c=${slugs.join(',')}`}>
+        <Link className="min-h-14 rounded-2xl px-3 py-4 font-bold text-brand-700 underline decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300" to={`/s/${subjectId}?c=${slugs.join(',')}`}>
           {copy.change}
         </Link>
       </div>

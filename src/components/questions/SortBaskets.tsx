@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { sortAttemptReducer, startSortAttempt, type SortAttemptState } from '../../engine/scoring'
+import { AnswerOption } from './AnswerOption'
 
 interface Props {
   item: Extract<SessionItem, { type: 'sortBaskets' }>
@@ -19,6 +20,7 @@ export function SortBaskets({ item, locked, onFeedback }: Props) {
     if (next.status === 'correct') onFeedback('correct', next.firstTry, next.mistakes)
   }
   const current = item.items[state.index]
+  const finalBasket = item.items[state.index - 1]?.basket
   return (
     <div>
       <h2 tabIndex={-1} className="mb-2 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">{item.prompt}</h2>
@@ -28,11 +30,16 @@ export function SortBaskets({ item, locked, onFeedback }: Props) {
       )}
       <div className="grid grid-cols-2 gap-3">
         {item.baskets.map((basket) => (
-          <button key={basket.id} type="button" disabled={locked || state.status === 'correct'}
+          <AnswerOption key={basket.id} disabled={locked || state.status === 'correct'}
             onClick={() => tap(basket.id)}
-            className={`min-h-20 rounded-3xl border-2 px-3 text-xl font-bold ${state.status === 'reveal' && basket.id === state.revealedBasket ? 'border-warning-500 bg-warning-100' : 'border-neutral-300 bg-white'}`}>
+            status={state.status === 'reveal' && basket.id === state.revealedBasket
+              ? 'reveal'
+              : state.status === 'correct' && basket.id === finalBasket
+                ? 'correct'
+                : 'idle'}
+            className="min-h-20 rounded-3xl px-3 text-xl">
             {basket.emoji} {basket.label}
-          </button>
+          </AnswerOption>
         ))}
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { copy } from '../../copy/en'
+import onterTapLogo from '../../../scripts/assets/onter-tap-logo.png'
 import { getAllChapters, getChapters, getSubjects } from '../../content/loader'
 import { randomSeed } from '../../lib/randomSeed'
 import { nowMilliseconds } from '../../lib/date'
@@ -98,7 +99,9 @@ export function HomePage() {
     <div className="mx-auto max-w-3xl px-4 pb-10 pt-4">
       <header className="mb-6 flex items-center justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-bold text-brand-700">{copy.appName}</h1>
+          <h1>
+            <img className="h-12 w-12" src={onterTapLogo} alt={copy.appName} />
+          </h1>
           <p className="text-sm">{copy.tagline}</p>
         </div>
         <div className="flex items-center">

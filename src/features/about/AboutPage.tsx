@@ -1,6 +1,6 @@
-import { Link } from 'react-router'
 import { copy } from '../../copy/en'
 import { REPO_URL } from '../../config'
+import { HomeLink } from '../../components/ui/HomeLink'
 
 export function AboutPage() {
   return (
@@ -19,9 +19,9 @@ export function AboutPage() {
       <p className="mt-4 text-sm text-neutral-600">
         {copy.appVersion(__APP_VERSION__)}
       </p>
-      <Link className="mt-6 inline-flex min-h-14 items-center rounded-2xl px-3 font-bold" to="/">
-        {copy.home}
-      </Link>
+      <div className="mt-6">
+        <HomeLink />
+      </div>
     </article>
   )
 }

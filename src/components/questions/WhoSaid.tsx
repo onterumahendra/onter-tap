@@ -3,6 +3,7 @@ import type { SessionItem } from '../../engine/types'
 import { startWhoSaidAttempt, whoSaidAttemptReducer, type WhoSaidAttemptState } from '../../engine/scoring'
 import { Emoji } from '../ui/Emoji'
 import { copy } from '../../copy/en'
+import { AnswerOption } from './AnswerOption'
 
 interface Props {
   item: Extract<SessionItem, { type: 'whoSaid' }>
@@ -24,6 +25,10 @@ export function WhoSaid({ item, locked, onFeedback }: Props) {
   const available = listeners
     ? item.speakers.filter((speaker) => speaker.name !== item.speakers[item.answerIndex]?.name)
     : item.speakers
+  const correctName = item.speakers[
+    state.step === 'speaker' ? state.answerIndex : (state.listenerIndex ?? -1)
+  ]?.name
+  const wrongOptions = listeners ? state.wrongListenerNames : state.wrongSpeakerNames
   return (
     <div>
       <h2 tabIndex={-1} className="mb-3 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">
@@ -32,11 +37,18 @@ export function WhoSaid({ item, locked, onFeedback }: Props) {
       {!listeners && <div className="mb-4 rounded-3xl bg-warning-50 p-4 text-center text-2xl">“{item.quote}”</div>}
       <div className="grid grid-cols-2 gap-3">
         {available.map((speaker) => (
-          <button key={speaker.name} type="button" disabled={locked || state.status === 'correct'}
-            onClick={() => tap(speaker.name)} className="min-h-28 rounded-2xl border-2 border-neutral-300 bg-white px-3 text-xl font-bold">
+          <AnswerOption key={speaker.name}
+            disabled={locked || wrongOptions.includes(speaker.name) || state.status === 'correct' || (state.status === 'reveal' && speaker.name !== correctName)}
+            onClick={() => tap(speaker.name)}
+            status={state.status === 'correct' && speaker.name === correctName
+              ? 'correct'
+              : state.status === 'reveal' && speaker.name === correctName
+                ? 'reveal'
+                : 'idle'}
+            className="min-h-28 px-3 text-xl">
             <Emoji emoji={speaker.image} label={speaker.name} decorative className="mx-auto h-12 w-12" />
             {speaker.name}
-          </button>
+          </AnswerOption>
         ))}
       </div>
     </div>

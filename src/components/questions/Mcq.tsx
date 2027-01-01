@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { startAttempt, tapAttempt, type AttemptState } from '../../engine/scoring'
 import { Markup } from './Markup'
+import { AnswerOption } from './AnswerOption'
 import { Emoji } from '../ui/Emoji'
 import { copy } from '../../copy/en'
 
@@ -28,19 +29,23 @@ export function Mcq({ item, locked, onFeedback }: Props) {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {item.options.map((option) => {
           const disabled = locked || state.wrongOptions.includes(option) || state.status === 'correct' || (state.status === 'reveal' && option !== state.answer)
+          const status = state.status === 'correct' && option === state.answer
+            ? 'correct'
+            : state.status === 'reveal' && option === state.answer
+              ? 'reveal'
+              : 'idle'
           return (
-            <button key={option} type="button" disabled={disabled} onClick={() => tap(option)}
+            <AnswerOption key={option} disabled={disabled} onClick={() => tap(option)} status={status}
               data-correct={import.meta.env.VITE_E2E === '1'
                 ? option === item.options[item.answerIndex]
                 : undefined}
               data-testid={import.meta.env.VITE_E2E === '1' ? `option-${item.globalId}` : undefined}
-              className="min-h-14 min-w-14 rounded-2xl border-2 border-neutral-300 bg-white px-4 text-xl overflow-wrap-anywhere touch-manipulation select-none">
+              className="text-xl overflow-wrap-anywhere">
               {option}
-              {state.status === 'correct' && option === state.answer ? ' ✓' : ''}
-              {state.status === 'reveal' && option === state.answer ? (
+              {status === 'reveal' && (
                 <> <Emoji emoji="👉" label="" decorative className="inline-block h-[1em] w-[1em]" /> {copy.hereItIs}</>
-              ) : ''}
-            </button>
+              )}
+            </AnswerOption>
           )
         })}
       </div>

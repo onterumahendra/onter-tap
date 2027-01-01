@@ -8,6 +8,7 @@ import { Emoji } from '../../components/ui/Emoji'
 import { StickyActionBar } from '../../components/ui/StickyActionBar'
 import { ToggleChip } from '../../components/ui/ToggleChip'
 import { NotFoundPage } from '../notfound/NotFoundPage'
+import { HomeLink } from '../../components/ui/HomeLink'
 
 export function ChaptersPage() {
   const { subjectId = '' } = useParams()
@@ -39,7 +40,10 @@ export function ChaptersPage() {
 
   return (
     <div className="pb-28">
-      <h1 className="mb-4 text-3xl font-bold text-brand-700">{subject.title}</h1>
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold text-brand-700">{subject.title}</h1>
+        <HomeLink />
+      </header>
       <div className="mb-4 flex gap-2">
         <Button variant="secondary" onClick={() => setSelected(chapters.filter((chapter) => buildPool([chapter], { categories: 'mix', includeDrafts: import.meta.env.DEV }).length > 0).map((chapter) => slugFor(chapter.id)))}>
           {copy.selectAll}

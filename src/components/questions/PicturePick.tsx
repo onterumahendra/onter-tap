@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SessionItem } from '../../engine/types'
 import { startAttempt, tapAttempt, type AttemptState } from '../../engine/scoring'
 import { Emoji } from '../ui/Emoji'
+import { AnswerOption } from './AnswerOption'
 
 interface Props {
   item: Extract<SessionItem, { type: 'picturePick' }>
@@ -25,11 +26,17 @@ export function PicturePick({ item, locked, onFeedback }: Props) {
       <h2 tabIndex={-1} className="mb-5 text-[clamp(24px,4vw,40px)] text-center font-bold text-wrap-balance">{item.prompt}</h2>
       <div className="grid grid-cols-2 gap-3">
         {item.options.map((option) => (
-          <button key={option.label} type="button" disabled={locked || state.wrongOptions.includes(option.label) || state.status === 'correct' || (state.status === 'reveal' && option.label !== state.answer)}
-            onClick={() => tap(option.label)} className="min-h-28 rounded-2xl border-2 border-neutral-300 bg-white px-3 text-xl font-bold touch-manipulation select-none">
+          <AnswerOption key={option.label} disabled={locked || state.wrongOptions.includes(option.label) || state.status === 'correct' || (state.status === 'reveal' && option.label !== state.answer)}
+            onClick={() => tap(option.label)}
+            status={state.status === 'correct' && option.label === state.answer
+              ? 'correct'
+              : state.status === 'reveal' && option.label === state.answer
+                ? 'reveal'
+                : 'idle'}
+            className="min-h-28 px-3 text-xl">
             <Emoji emoji={option.image} label={option.label} decorative className="mx-auto h-12 w-12" />
             <span>{option.label}</span>
-          </button>
+          </AnswerOption>
         ))}
       </div>
     </div>

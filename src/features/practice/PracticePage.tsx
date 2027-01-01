@@ -212,7 +212,7 @@ export function PracticePage() {
       </main>
 
       <footer className="mx-auto flex min-h-20 w-full max-w-3xl items-center justify-between gap-3">
-        <div className="min-h-8 text-lg font-bold text-warning-800" aria-live="polite">
+        <div className={`min-h-8 text-lg font-bold ${feedback === 'correct' ? 'text-feedback-correct' : 'text-warning-800'}`} aria-live="polite">
           {feedback === 'wrong' ? (
             <><Emoji emoji="💛" label="" decorative className="mr-1 inline-block h-[1em] w-[1em]" />{copy.tryAgainFeedback}</>
           ) : feedback === 'reveal' ? (

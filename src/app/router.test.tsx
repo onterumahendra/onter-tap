@@ -7,4 +7,5 @@ it('renders the Home heading at the root hash route', async () => {
   window.location.hash = '#/'
   render(<RouterProvider router={createAppRouter()} />)
   expect(await screen.findByRole('heading', { name: 'Onter Tap' })).toBeTruthy()
+  expect(screen.getByRole('img', { name: 'Onter Tap' })).toBeTruthy()
 })
